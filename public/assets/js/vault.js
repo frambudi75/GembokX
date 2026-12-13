@@ -1263,10 +1263,10 @@ const VaultApp = (() => {
         try { localStorage.setItem('pv_privacy_mode', isPrivacyMode ? 'true' : 'false'); } catch (e) {}
         if (isPrivacyMode) {
             document.body.classList.add('privacy-blur-active');
-            AppToast.show('🙈 Mode Anti-Intip Aktif: Data sensitif disamarkan di layar.', 'info', 2500);
+            AppToast.show('Mode Anti-Intip aktif: data sensitif disamarkan di layar.', 'info', 2500);
         } else {
             document.body.classList.remove('privacy-blur-active');
-            AppToast.show('👁️ Mode Anti-Intip Nonaktif: Tampilan normal.', 'info', 2000);
+            AppToast.show('Mode Anti-Intip nonaktif: tampilan normal.', 'info', 2000);
         }
         updatePrivacyUI();
     };
