@@ -70,8 +70,11 @@ class Database {
             self::handleConnectionFailure($lastException);
         }
 
-        // Lakukan verifikasi dan perbaikan skema database mandiri (Self-Healing)
-        self::ensureSchema(self::$pdo);
+        // Lakukan verifikasi dan perbaikan skema database mandiri (Self-Healing) sekali per jam (di-cache di Redis/File)
+        if (!\App\Services\CacheService::get('schema_verified_v1', false)) {
+            self::ensureSchema(self::$pdo);
+            \App\Services\CacheService::set('schema_verified_v1', true, 3600);
+        }
 
         return self::$pdo;
     }
