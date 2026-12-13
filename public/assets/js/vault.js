@@ -9,6 +9,7 @@ const VaultApp = (() => {
     let decryptedItems = [];
     let decryptedTrashItems = [];
     let decryptedFolders = [];
+    let sharedItems = [];
     let currentFilterType = 'all';
     let currentFolderId = null;
     let autoLockTimer = null;
@@ -229,6 +230,7 @@ const VaultApp = (() => {
 
             renderVaultUI();
             renderFolderNav();
+            loadSharedItems(false);
         } catch (err) {
             console.error('Gagal sinkronisasi brankas:', err);
             AppToast.show('Gagal sinkronisasi data brankas: ' + err.message, 'error');
@@ -283,6 +285,56 @@ const VaultApp = (() => {
         }
     };
 
+    const updateSharedBadges = (count) => {
+        const num = parseInt(count, 10) || 0;
+        const badge = document.getElementById('count-shared-badge');
+        const mobBadge = document.getElementById('mobile-count-shared');
+        if (badge) badge.textContent = num;
+        if (mobBadge) mobBadge.textContent = num;
+    };
+
+    const loadSharedItems = async (renderAfter = true) => {
+        if (!window.PV_CONFIG?.routes?.shareReceived) return;
+        try {
+            const res = await fetch(window.PV_CONFIG.routes.shareReceived, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': window.PV_CONFIG.csrfToken
+                }
+            });
+            const data = await res.json();
+            if (!data.success) return;
+            sharedItems = Array.isArray(data.items) ? data.items : [];
+            updateSharedBadges(sharedItems.length);
+            if (renderAfter && currentFilterType === 'shared') {
+                renderVaultUI();
+            }
+        } catch (err) {
+            console.error('Gagal memuat item dibagikan:', err);
+        }
+    };
+
+    const deleteSharedItem = async (id) => {
+        if (!confirm('Hapus item yang dibagikan ini dari daftar Anda?')) return;
+        try {
+            const res = await fetch(window.PV_CONFIG.routes.shareDelete, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': window.PV_CONFIG.csrfToken
+                },
+                body: JSON.stringify({ id: id, csrf_token: window.PV_CONFIG.csrfToken })
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message);
+            AppToast.show(data.message || 'Item dibagikan dihapus.', 'success');
+            await loadSharedItems(true);
+        } catch (err) {
+            AppToast.show('Gagal menghapus: ' + err.message, 'error');
+        }
+    };
+
     /**
      * Render Daftar Item di Dashboard
      */
@@ -293,6 +345,52 @@ const VaultApp = (() => {
         if (!container) return;
 
         const isTrash = (currentFilterType === 'trash');
+        const isShared = (currentFilterType === 'shared');
+
+        if (isShared) {
+            let filteredShared = sharedItems;
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                filteredShared = sharedItems.filter(s =>
+                    (s.sender_username || '').toLowerCase().includes(q) ||
+                    (s.sender_email || '').toLowerCase().includes(q) ||
+                    (s.note || '').toLowerCase().includes(q) ||
+                    (s.item_type || '').toLowerCase().includes(q)
+                );
+            }
+            if (countBadge) countBadge.textContent = filteredShared.length;
+            if (emptyState) emptyState.classList.add('hidden');
+
+            if (filteredShared.length === 0) {
+                container.innerHTML = `
+                <div class="py-12 px-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-500 flex items-center justify-center mx-auto mb-3 border border-blue-100 dark:border-blue-900/40">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-gray-900 dark:text-white">Belum Ada Item Dibagikan</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 max-w-sm mx-auto mt-1">Kredensial atau catatan yang dibagikan rekan Anda ke akun ini akan muncul di sini.</p>
+                </div>`;
+                return;
+            }
+
+            container.className = 'space-y-2.5';
+            container.innerHTML = filteredShared.map(s => `
+                <div class="flex items-center justify-between p-3.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xs">
+                    <div class="min-w-0 pr-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[10px] uppercase font-bold rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">${escapeHtml(s.item_type || 'login')}</span>
+                            <span class="text-xs font-semibold text-gray-900 dark:text-white truncate">Dari @${escapeHtml(s.sender_username || 'rekan')}</span>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-1">${escapeHtml(s.note || s.sender_email || 'Item terenkripsi')}</p>
+                    </div>
+                    <button type="button" onclick="VaultApp.deleteSharedItem(${s.id})" class="px-2.5 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg border border-rose-200 dark:border-rose-900/50 transition flex-shrink-0">
+                        Hapus
+                    </button>
+                </div>
+            `).join('');
+            return;
+        }
+
         let filtered = isTrash ? decryptedTrashItems : decryptedItems;
 
         if (!isTrash) {
@@ -555,6 +653,27 @@ const VaultApp = (() => {
             }
             if (d.password) {
                 html += renderPasswordField('Kata Sandi', d.password);
+            }
+            if (d.password_history && Array.isArray(d.password_history) && d.password_history.length > 0) {
+                html += `
+                <details class="p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-100 dark:border-gray-800 text-xs">
+                    <summary class="cursor-pointer font-semibold text-gray-600 dark:text-gray-300 select-none">
+                        Riwayat Kata Sandi (${d.password_history.length})
+                    </summary>
+                    <div class="mt-2.5 space-y-2">
+                        ${d.password_history.map(h => `
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <div class="min-w-0 pr-2">
+                                    <span class="privacy-sensitive font-mono text-gray-800 dark:text-gray-200 truncate block">${escapeHtml(h.password || '')}</span>
+                                    <span class="text-[10px] text-gray-400 block">${h.changed_at ? new Date(h.changed_at).toLocaleString('id-ID') : '-'}</span>
+                                </div>
+                                <button type="button" onclick="VaultApp.copyToClipboard('${escapeJs(h.password || '')}', 'Kata sandi lama disalin!', this)" class="px-2 py-1 text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded transition flex-shrink-0">
+                                    Salin
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </details>`;
             }
             if (d.url) {
                 html += `
@@ -906,6 +1025,22 @@ const VaultApp = (() => {
         }
 
         try {
+            if (formData.id && formData.payload) {
+                const existing = decryptedItems.find(i => i.id == formData.id);
+                if (existing && existing.data) {
+                    let history = Array.isArray(existing.data.password_history) ? [...existing.data.password_history] : [];
+                    if (existing.data.password && formData.payload.password && existing.data.password !== formData.payload.password) {
+                        history.unshift({
+                            password: existing.data.password,
+                            changed_at: new Date().toISOString()
+                        });
+                        history = history.slice(0, 5);
+                    }
+                    if (history.length > 0) {
+                        formData.payload.password_history = history;
+                    }
+                }
+            }
             const encrypted = await VaultCrypto.encryptData(formData.payload, activeVaultKey);
             const body = {
                 id: formData.id || null,
@@ -1142,6 +1277,8 @@ const VaultApp = (() => {
 
         if (type === 'trash') {
             loadTrashItems();
+        } else if (type === 'shared') {
+            loadSharedItems(true);
         } else {
             renderVaultUI();
         }
@@ -1275,15 +1412,18 @@ const VaultApp = (() => {
         const iconOn = document.getElementById('icon-privacy-on');
         const iconOff = document.getElementById('icon-privacy-off');
         const btn = document.getElementById('btn-privacy-toggle');
+        const banner = document.getElementById('privacy-banner');
         if (iconOn && iconOff) {
             if (isPrivacyMode) {
                 iconOn.classList.remove('hidden');
                 iconOff.classList.add('hidden');
                 if (btn) btn.classList.add('bg-blue-50', 'dark:bg-blue-950/40', 'text-blue-600');
+                if (banner) banner.classList.remove('hidden');
             } else {
                 iconOn.classList.add('hidden');
                 iconOff.classList.remove('hidden');
                 if (btn) btn.classList.remove('bg-blue-50', 'dark:bg-blue-950/40', 'text-blue-600');
+                if (banner) banner.classList.add('hidden');
             }
         }
     };
@@ -1356,6 +1496,8 @@ const VaultApp = (() => {
         destroyItemConfirm,
         emptyTrashConfirm,
         loadTrashItems,
+        loadSharedItems,
+        deleteSharedItem,
         updateTrashBadges,
         getDecryptedTrashItems: () => decryptedTrashItems
     };

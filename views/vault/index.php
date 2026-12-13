@@ -52,6 +52,13 @@
                     </div>
                 </button>
 
+                <button type="button" onclick="VaultApp.setFilter('shared')" id="filter-btn-shared" class="filter-nav-btn w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition">
+                    <span class="flex items-center space-x-2.5">
+                        <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                        <span>Dibagikan ke Saya</span>
+                    </span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 font-semibold" id="count-shared-badge">0</span>
+                </button>
                 <button type="button" onclick="VaultApp.setFilter('trash')" id="filter-btn-trash" class="filter-nav-btn w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition">
                     <div class="flex items-center space-x-2.5">
                         <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -99,6 +106,10 @@
             <button type="button" onclick="VaultApp.setFilter('card')" id="mobile-filter-chip-card" class="mobile-filter-chip px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 whitespace-nowrap">Kartu</button>
             <button type="button" onclick="VaultApp.setFilter('note')" id="mobile-filter-chip-note" class="mobile-filter-chip px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 whitespace-nowrap">Catatan</button>
             <button type="button" onclick="VaultApp.setFilter('identity')" id="mobile-filter-chip-identity" class="mobile-filter-chip px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 whitespace-nowrap">Identitas</button>
+            <button type="button" onclick="VaultApp.setFilter('shared')" id="mobile-filter-chip-shared" class="mobile-filter-chip px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-blue-600 dark:text-blue-400 whitespace-nowrap flex items-center space-x-1">
+                <span>Dibagikan</span>
+                <span id="mobile-count-shared" class="text-[10px] px-1.5 py-0.2 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-bold">0</span>
+            </button>
             <button type="button" onclick="VaultApp.setFilter('trash')" id="mobile-filter-chip-trash" class="mobile-filter-chip px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-rose-600 dark:text-rose-400 whitespace-nowrap flex items-center space-x-1">
                 <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                 <span>Sampah</span>
@@ -135,6 +146,17 @@
                     <span class="sm:hidden">Tambah</span>
                 </button>
             </div>
+        </div>
+
+        <!-- Privacy Mode Active Banner -->
+        <div id="privacy-banner" class="hidden p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 rounded-2xl flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center space-x-2 text-blue-800 dark:text-blue-200">
+                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"></path></svg>
+                <span><strong>Mode Anti-Intip aktif:</strong> detail sensitif pada daftar sedang disamarkan.</span>
+            </div>
+            <button type="button" onclick="VaultApp.togglePrivacyMode()" class="px-2.5 py-1 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-blue-700 dark:text-blue-300 font-semibold rounded-lg border border-blue-200 dark:border-blue-800 transition flex-shrink-0">
+                Nonaktifkan
+            </button>
         </div>
 
         <!-- Trash Mode Action Banner -->

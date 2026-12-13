@@ -6,7 +6,7 @@
     <title>Pesan Rahasia Terenkripsi | GembokX</title>
     <link rel="icon" type="image/png" sizes="64x64" href="<?= $url('/assets/img/favicon.png?v=2.0') ?>">
     <link rel="icon" type="image/svg+xml" href="<?= $url('/assets/img/favicon.svg?v=2.0') ?>">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="<?= $url('/assets/css/tailwind.min.css?v=1.0') ?>">
     <script>
         tailwind.config = { darkMode: 'class' };
     </script>

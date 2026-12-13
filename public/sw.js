@@ -3,11 +3,12 @@
  * Zero-Knowledge Safe Offline Caching Strategy
  */
 
-const CACHE_NAME = 'gembokx-v2.3';
+const CACHE_NAME = 'gembokx-v2.4';
 
 // Static assets to pre-cache on install
 const PRECACHE_ASSETS = [
     './manifest.json',
+    './assets/css/tailwind.min.css',
     './assets/img/favicon.png',
     './assets/img/favicon.svg',
     './assets/img/logo.png',

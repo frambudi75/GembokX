@@ -16,38 +16,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="GembokX">
-    <!-- Tailwind CSS CDN -->
-    <script>
-        // Saring peringatan produksi CDN agar konsol browser tetap bersih
-        (function() {
-            const _warn = console.warn;
-            console.warn = function(...args) {
-                if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com')) return;
-                _warn.apply(console, args);
-            };
-        })();
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        gray: {
-                            750: '#262f40',
-                            850: '#151d2e',
-                            950: '#0b0f19'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Menlo', 'Courier New', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Static Tailwind CSS (Pre-built, Offline/PWA Ready) -->
+    <link rel="stylesheet" href="<?= $url('/assets/css/tailwind.min.css?v=1.0') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,7 +66,9 @@
                 adminUserDelete: '<?= $url('/api/admin/users/delete') ?>',
                 adminUserResetPassword: '<?= $url('/api/admin/users/reset-password') ?>',
                 adminSystemDiscord: '<?= $url('/api/admin/settings/discord') ?>',
-                adminSystemDiscordTest: '<?= $url('/api/admin/settings/discord/test') ?>'
+                adminSystemDiscordTest: '<?= $url('/api/admin/settings/discord/test') ?>',
+                shareReceived: '<?= $url('/api/share/received') ?>',
+                shareDelete: '<?= $url('/api/share/delete') ?>'
             },
             vaultKeyMeta: <?= json_encode($vaultKey ?? []) ?>
         };
@@ -243,7 +215,7 @@
     <script src="<?= $url('/assets/js/generator.js') ?>"></script>
     <script src="<?= $url('/assets/js/biometrics.js') ?>"></script>
     <script src="<?= $url('/assets/js/app.js?v=1.5') ?>"></script>
-    <script src="<?= $url('/assets/js/vault.js?v=1.7') ?>"></script>
+    <script src="<?= $url('/assets/js/vault.js?v=1.8') ?>"></script>
 
     <!-- Modals Terintegrasi -->
     <?php include dirname(__DIR__) . '/partials/modal_unlock.php'; ?>
