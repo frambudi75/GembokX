@@ -191,7 +191,7 @@
 
     async function copyRecoveryCodeAndProceed() {
         try {
-            await navigator.clipboard.writeText(generatedRecoveryCode);
+            await safeCopyText(generatedRecoveryCode);
             AppToast.show('Kode pemulihan disalin!', 'success');
         } catch (e) {}
         setTimeout(() => {

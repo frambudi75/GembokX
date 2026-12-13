@@ -110,7 +110,7 @@
             </div>
             <div>
                 <?php if (!empty($user['totp_enabled'])): ?>
-                    <button type="button" onclick="disable2fa()" class="px-3.5 py-2 text-xs font-semibold text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-200 dark:border-rose-900/60 rounded-xl transition">
+                    <button type="button" onclick="openDisable2faModal()" class="px-3.5 py-2 text-xs font-semibold text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-200 dark:border-rose-900/60 rounded-xl transition">
                         Nonaktifkan 2FA
                     </button>
                 <?php else: ?>
@@ -175,6 +175,28 @@
                         Verifikasi & Aktifkan
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Nonaktifkan 2FA -->
+    <div id="disable-2fa-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-gray-900 dark:text-white">Nonaktifkan 2FA (TOTP)</h3>
+                <button type="button" onclick="closeModal('disable-2fa-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                Masukkan kode 6-digit dari aplikasi Authenticator Anda untuk mengonfirmasi penonaktifan Autentikasi Dua Faktor.
+            </p>
+            <div>
+                <input type="text" id="disable-2fa-code" maxlength="6" inputmode="numeric" placeholder="000000" class="w-full px-3.5 py-2.5 text-center font-mono text-base tracking-[0.35em] bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-rose-500/50 focus:outline-hidden">
+            </div>
+            <div class="flex items-center justify-end space-x-2 pt-1">
+                <button type="button" onclick="closeModal('disable-2fa-modal')" class="px-3.5 py-2 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition">Batal</button>
+                <button type="button" onclick="submitDisable2fa()" class="px-4 py-2 text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-xl shadow-xs transition">Nonaktifkan 2FA</button>
             </div>
         </div>
     </div>
@@ -591,10 +613,15 @@
         }
     }
 
-    async function disable2fa() {
-        const totpCode = prompt('Masukkan kode 6-digit TOTP dari aplikasi Authenticator Anda untuk menonaktifkan 2FA:');
-        if (totpCode === null) return;
-        const cleanCode = totpCode.trim();
+    function openDisable2faModal() {
+        const input = document.getElementById('disable-2fa-code');
+        if (input) input.value = '';
+        openModal('disable-2fa-modal');
+        setTimeout(() => input?.focus(), 50);
+    }
+
+    async function submitDisable2fa() {
+        const cleanCode = (document.getElementById('disable-2fa-code')?.value || '').trim();
         if (!/^\d{6}$/.test(cleanCode)) {
             AppToast.show('Kode TOTP harus berupa 6 digit angka.', 'error');
             return;
@@ -614,6 +641,7 @@
             const data = await res.json();
             if (!data.success) throw new Error(data.message);
 
+            closeModal('disable-2fa-modal');
             AppToast.show(data.message, 'success');
             setTimeout(() => location.reload(), 1200);
         } catch (err) {

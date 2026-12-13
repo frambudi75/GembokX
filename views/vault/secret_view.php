@@ -111,14 +111,30 @@
             setTimeout(() => toast.classList.add('hidden'), 2500);
         }
 
+        async function safeCopySecret(val) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(val);
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = val;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
         function copySecretField(id, successMsg) {
             const val = id === 'secret-password' ? originalPass : document.getElementById(id).textContent;
-            navigator.clipboard.writeText(val).then(() => {
+            safeCopySecret(val).then(() => {
                 showToast(successMsg + ' (Riwayat clipboard akan dibersihkan otomatis)');
                 setTimeout(() => {
-                    navigator.clipboard.writeText('').catch(() => {});
+                    safeCopySecret(' ').catch(() => {});
                 }, 30000);
-            });
+            }).catch(() => {});
         }
 
         function togglePasswordMask() {

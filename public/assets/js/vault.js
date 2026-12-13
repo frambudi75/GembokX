@@ -850,7 +850,7 @@ const VaultApp = (() => {
      */
     const copyToClipboard = async (text, message = 'Disalin ke clipboard!', btnEl = null) => {
         try {
-            await navigator.clipboard.writeText(text);
+            await safeCopyText(text);
 
             // Visual Button Morphing Feedback (Green checkmark for 1200ms)
             if (btnEl && btnEl instanceof HTMLElement) {
@@ -874,14 +874,18 @@ const VaultApp = (() => {
                 if (clipboardClearTimer) clearTimeout(clipboardClearTimer);
                 clipboardClearTimer = setTimeout(async () => {
                     try {
-                        const current = await navigator.clipboard.readText();
-                        if (current === text) {
-                            await navigator.clipboard.writeText('');
-                            AppToast.show('Riwayat clipboard telah dibersihkan secara otomatis.', 'info');
+                        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.readText === 'function') {
+                            const current = await navigator.clipboard.readText();
+                            if (current === text) {
+                                await navigator.clipboard.writeText('');
+                                AppToast.show('Riwayat clipboard telah dibersihkan secara otomatis.', 'info');
+                            }
+                        } else {
+                            await safeCopyText(' ');
                         }
                     } catch (_) {
                         // Jika readText ditolak browser, tetap timpa dengan teks kosong
-                        try { await navigator.clipboard.writeText(''); } catch (__) {}
+                        try { await safeCopyText(' '); } catch (__) {}
                     }
                 }, timeoutSec * 1000);
             } else {

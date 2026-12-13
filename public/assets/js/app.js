@@ -48,6 +48,35 @@ const AppToast = (() => {
     return { show };
 })();
 
+// Universal Clipboard Helper (mendukung HTTPS Web Clipboard API & HTTP LAN fallback)
+async function safeCopyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    textarea.style.top = '0';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+
+    try {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        const ok = document.execCommand('copy');
+        if (!ok) {
+            throw new Error('Browser menolak akses salin clipboard.');
+        }
+    } finally {
+        document.body.removeChild(textarea);
+    }
+}
+
 // Modal Helper Functions
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
