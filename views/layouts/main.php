@@ -108,10 +108,10 @@
     <header class="sticky top-0 z-30 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xs border-b border-gray-200 dark:border-gray-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand Logo -->
-            <a href="<?= $url('/vault') ?>" class="flex items-center space-x-2.5 sm:space-x-3 group min-w-0">
+            <a href="<?= $url('/vault') ?>" class="flex items-center space-x-2 sm:space-x-3 group flex-shrink-0">
                 <img src="<?= $url('/assets/img/icon-192.png?v=2.0') ?>" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-xs group-hover:scale-105 transition flex-shrink-0 object-contain" alt="GembokX">
-                <div class="truncate">
-                    <span class="text-base font-bold tracking-tight text-gray-900 dark:text-white flex items-center">
+                <div>
+                    <span class="text-sm sm:text-base font-bold tracking-tight text-gray-900 dark:text-white flex items-center whitespace-nowrap">
                         GembokX <span class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[9px] uppercase font-bold tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50 rounded">Zero-Knowledge</span>
                     </span>
                     <p class="text-[11px] text-gray-500 dark:text-gray-400 font-medium leading-none hidden sm:block">Self-Hosted Password Vault</p>
@@ -132,7 +132,7 @@
             </div>
 
             <!-- Action Controls -->
-            <div class="flex items-center space-x-1 sm:space-x-2">
+            <div class="flex items-center space-x-1 sm:space-x-2 flex-shrink-0">
                 <!-- Mobile Search Toggle -->
                 <button type="button" onclick="const b = document.getElementById('mobile-search-bar'); b.classList.toggle('hidden'); if(!b.classList.contains('hidden')) document.getElementById('mobile-vault-search-input')?.focus();" class="p-2 sm:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" title="Cari Item">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
@@ -158,24 +158,24 @@
                     <svg id="icon-privacy-on" class="w-5 h-5 text-blue-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"></path></svg>
                 </button>
 
-                <!-- Theme Toggle -->
-                <button type="button" onclick="ThemeManager.toggle()" class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" title="Ganti Mode Gelap/Terang">
+                <!-- Theme Toggle (Desktop/Tablet; di mobile tersedia di Menu) -->
+                <button type="button" onclick="ThemeManager.toggle()" class="hidden sm:inline-flex p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" title="Ganti Mode Gelap/Terang">
                     <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     <svg class="w-5 h-5 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                 </button>
 
-                <!-- Kunci Brankas -->
-                <button type="button" onclick="VaultApp.lockVault()" class="p-2 text-gray-500 hover:text-amber-600 dark:text-gray-400 dark:hover:text-amber-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" title="Kunci Brankas Sekarang">
+                <!-- Kunci Brankas (Desktop/Tablet; di mobile tersedia di Menu) -->
+                <button type="button" onclick="VaultApp.lockVault()" class="hidden sm:inline-flex p-2 text-gray-500 hover:text-amber-600 dark:text-gray-400 dark:hover:text-amber-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" title="Kunci Brankas Sekarang">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                 </button>
 
                 <!-- User Dropdown / Menu Trigger (Avatar) -->
-                <div class="relative">
-                    <button type="button" onclick="openModal('user-menu-sheet')" class="flex items-center space-x-2 p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer" title="Menu Pengguna & Profil (<?= $e($user['username'] ?? '') ?>)">
+                <div class="relative flex-shrink-0">
+                    <button type="button" onclick="openModal('user-menu-sheet')" class="flex items-center p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer flex-shrink-0" title="Menu Pengguna & Profil (<?= $e($user['username'] ?? '') ?>)">
                         <?php if (!empty($user['avatar'])): ?>
-                            <img src="<?= $url($e($user['avatar'])) ?>" class="w-8 h-8 rounded-lg object-cover border border-gray-200 dark:border-gray-700 shadow-2xs" alt="Avatar">
+                            <img src="<?= $url($e($user['avatar'])) ?>" class="w-8 h-8 rounded-lg object-cover border border-gray-200 dark:border-gray-700 shadow-2xs flex-shrink-0" alt="Avatar">
                         <?php else: ?>
-                            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-xs uppercase shadow-xs">
+                            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-xs uppercase shadow-xs flex-shrink-0">
                                 <?= substr($e($user['username'] ?? 'U'), 0, 1) ?>
                             </div>
                         <?php endif; ?>
@@ -210,37 +210,29 @@
 
     <!-- Mobile Bottom Navigation Bar (Fixed for phone/tablet, hidden on desktop lg) -->
     <nav class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pb-[env(safe-area-inset-bottom,0px)] shadow-lg transition-colors">
-        <div class="grid grid-cols-5 h-16 max-w-md mx-auto items-center text-center">
+        <div class="grid grid-cols-4 h-14 max-w-md mx-auto items-center text-center">
             <!-- 1. Vault -->
-            <button type="button" onclick="if (document.getElementById('vault-items-container')) { VaultApp.setFilter('all'); window.scrollTo({top: 0, behavior: 'smooth'}); } else { window.location.href = '<?= $url('/vault') ?>'; }" class="flex flex-col items-center justify-center py-1 text-blue-600 dark:text-blue-400 hover:opacity-80 transition">
+            <button type="button" onclick="if (document.getElementById('vault-items-container')) { VaultApp.setFilter('all'); window.scrollTo({top: 0, behavior: 'smooth'}); } else { window.location.href = '<?= $url('/vault') ?>'; }" class="flex flex-col items-center justify-center py-1 text-blue-600 dark:text-blue-400 hover:opacity-80 transition min-h-[44px]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                <span class="text-[10px] font-medium mt-1">Brankas</span>
+                <span class="text-[10px] font-medium mt-0.5">Brankas</span>
             </button>
 
             <!-- 2. Folders -->
-            <button type="button" onclick="openModal('folder-sheet-modal')" class="flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition">
+            <button type="button" onclick="openModal('folder-sheet-modal')" class="flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition min-h-[44px]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
-                <span class="text-[10px] font-medium mt-1">Folder</span>
+                <span class="text-[10px] font-medium mt-0.5">Folder</span>
             </button>
 
-            <!-- 3. Primary FAB: Tambah Item -->
-            <button type="button" onclick="openAddItemModal('login')" class="flex flex-col items-center justify-center -mt-5 group" title="Tambah Item Baru">
-                <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 group-active:scale-95 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                </div>
-                <span class="text-[10px] font-medium text-gray-600 dark:text-gray-400 mt-0.5">Tambah</span>
-            </button>
-
-            <!-- 4. Generator -->
-            <button type="button" onclick="openModal('generator-modal')" class="flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition">
+            <!-- 3. Generator -->
+            <button type="button" onclick="openModal('generator-modal')" class="flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition min-h-[44px]">
                 <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                <span class="text-[10px] font-medium mt-1">Generator</span>
+                <span class="text-[10px] font-medium mt-0.5">Generator</span>
             </button>
 
-            <!-- 5. Settings / User Menu -->
+            <!-- 4. Settings / User Menu -->
             <button type="button" onclick="openModal('user-menu-sheet')" class="flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition min-h-[44px]" title="Buka Menu Pengguna">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                <span class="text-[10px] font-medium mt-1">Menu</span>
+                <span class="text-[10px] font-medium mt-0.5">Menu</span>
             </button>
         </div>
     </nav>
@@ -251,7 +243,7 @@
     <script src="<?= $url('/assets/js/generator.js') ?>"></script>
     <script src="<?= $url('/assets/js/biometrics.js') ?>"></script>
     <script src="<?= $url('/assets/js/app.js?v=1.5') ?>"></script>
-    <script src="<?= $url('/assets/js/vault.js?v=1.5') ?>"></script>
+    <script src="<?= $url('/assets/js/vault.js?v=1.6') ?>"></script>
 
     <!-- Modals Terintegrasi -->
     <?php include dirname(__DIR__) . '/partials/modal_unlock.php'; ?>
