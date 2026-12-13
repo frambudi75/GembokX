@@ -17,8 +17,8 @@ services:
       DB_HOST: "db"
       DB_PORT: "3306"
       DB_NAME: "passvault_db"
-      DB_USER: "passvault_user"
-      DB_PASS: ${DOCKER_DB_PASS:-passvault_secret123}
+      DB_USER: ${DOCKER_DB_USER:-${DB_USER:-passvault_user}}
+      DB_PASS: ${DOCKER_DB_PASS:-${DB_PASS:-passvault_secret123}}
       REDIS_ENABLED: "true"
       REDIS_HOST: "redis"
       REDIS_PORT: "6379"
@@ -37,8 +37,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root_password_change_me}
       MYSQL_DATABASE: "passvault_db"
-      MYSQL_USER: "passvault_user"
-      MYSQL_PASSWORD: ${DOCKER_DB_PASS:-passvault_secret123}
+      MYSQL_USER: ${DOCKER_DB_USER:-${DB_USER:-passvault_user}}
+      MYSQL_PASSWORD: ${DOCKER_DB_PASS:-${DB_PASS:-passvault_secret123}}
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
