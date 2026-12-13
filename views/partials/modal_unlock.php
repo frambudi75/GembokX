@@ -1,5 +1,5 @@
 <!-- Modal Buka Kunci Brankas (Unlock Vault) -->
-<div id="unlock-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 hidden items-center justify-center p-4">
+<div id="unlock-modal" class="modal-backdrop fixed inset-0 z-50 bg-gray-950/90 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
         <div class="text-center mb-6">
             <div class="inline-flex w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 items-center justify-center mb-3">

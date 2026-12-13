@@ -96,7 +96,28 @@ const VaultApp = (() => {
     const lockVault = () => {
         activeVaultKey = null;
         decryptedItems = [];
+        decryptedTrashItems = [];
+        decryptedFolders = [];
+        sharedItems = [];
+        activeDetailItem = null;
         try { sessionStorage.removeItem('pv_vault_key'); } catch (e) {}
+
+        // Bersihkan seluruh DOM sensitif dari tampilan saat brankas terkunci
+        const container = document.getElementById('vault-items-container');
+        if (container) container.innerHTML = '';
+        const folderNav = document.getElementById('folder-nav-list');
+        if (folderNav) folderNav.innerHTML = '';
+        const detailBody = document.getElementById('detail-fields-body');
+        if (detailBody) detailBody.innerHTML = '';
+        const countBadge = document.getElementById('vault-count-badge');
+        if (countBadge) countBadge.textContent = '0';
+        const emptyState = document.getElementById('vault-empty-state');
+        if (emptyState) emptyState.classList.add('hidden');
+        if (typeof closeModal === 'function') {
+            closeModal('detail-modal');
+            closeModal('item-modal');
+        }
+
         if (typeof showLockModal === 'function') {
             showLockModal();
         }
