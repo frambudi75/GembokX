@@ -17,8 +17,10 @@ class Security {
         header("Referrer-Policy: strict-origin-when-cross-origin");
         // Batasi akses sensor/hardware
         header("Permissions-Policy: camera=(), microphone=(), geolocation=()");
-        // HSTS jika HTTPS
-        if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+        // HSTS jika HTTPS (langsung atau di belakang reverse proxy)
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+        if ($isHttps) {
             header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload");
         }
 

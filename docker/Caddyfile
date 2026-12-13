@@ -1,0 +1,12 @@
+{
+	# Untuk akses IP LAN (contoh https://192.168.5.13:2443), Caddy otomatis membuat sertifikat TLS internal.
+	# Jika memakai domain publik, ganti :443 dengan domain Anda (contoh: vault.domainanda.com) dan hapus `tls internal`.
+	auto_https disable_redirects
+}
+
+:443 {
+	tls internal
+	reverse_proxy web:80 {
+		header_up X-Forwarded-Proto https
+	}
+}

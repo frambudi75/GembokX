@@ -12,7 +12,8 @@ class SessionService {
         App::boot();
 
         $lifetime = (int) App::env('SESSION_LIFETIME', 120) * 60;
-        $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
 
         session_set_cookie_params([
             'lifetime' => $lifetime,
