@@ -1,5 +1,5 @@
 # Product Requirement Document (PRD)
-## PassVault — Self-Hosted Zero-Knowledge Password Manager (v1.0)
+## PassVault | Self-Hosted Zero-Knowledge Password Manager (v1.0)
 
 ---
 
@@ -56,7 +56,7 @@ Aplikasi dirancang modular agar dapat berjalan tanpa modifikasi kode di tiga lin
 ### 📁 4. Organisasi, Pencarian & UX
 * **Folder & Kategori:** Pengelompokkan item ke dalam folder kustom (misal: *Pekerjaan, Sosial Media, Finansial, Server*).
 * **Favorit / Pinned:** Menandai item penting agar selalu muncul di bagian atas brankas.
-* **Pencarian Cepat (0ms):** Filter dan pencarian instan berbasis teks di sisi browser terhadap item yang sudah didekripsi di memori.
+* **Pencarian Cepat (In-Memory):** Filter dan pencarian berbasis teks di sisi browser terhadap item yang sudah didekripsi di memori.
 * **Salin Satu-Klik (Copy with Feedback):** Tombol copy username/password instan dengan visual toast feedback.
 * **Clipboard Auto-Clear:** Otomatis menghapus kata sandi yang disalin ke clipboard sistem setelah 30–60 detik demi keamanan.
 * **Show/Hide Password:** Masking password secara default dengan ikon mata toggle.

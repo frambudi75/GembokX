@@ -1,5 +1,5 @@
 # System Architecture & Infrastructure
-## PassVault — Zero-Knowledge Password Manager (v1.0)
+## PassVault | Zero-Knowledge Password Manager (v1.0)
 
 ---
 
@@ -160,7 +160,7 @@ pwd/
 * **Solusi:** `docker-compose up -d` menjalankan 3 service terkoordinasi:
   1. `web`: PHP 8.2 Apache dengan DocumentRoot `/var/www/html/public`.
   2. `db`: MariaDB 10.11 dengan volume persisten data dan healthcheck.
-  3. `redis`: Redis 7 Alpine untuk akselerasi cache memori ultra-cepat.
+  3. `redis`: Redis 7 Alpine untuk cache memori cepat.
 
 ### D. Redis Cache & Socket Driver
 * **Cache Layer:** `App\Services\CacheService` mendukung native `\Redis` extension dan pure PHP RESP Socket client.
@@ -168,5 +168,5 @@ pwd/
 
 ### E. Companion Browser Extension
 * **Standar Manifest V3:** Mendukung Google Chrome, Microsoft Edge, Brave.
-* **Fitur:** Password generator instan, smart autofill login form, quick vault search.
+* **Fitur:** Password generator cepat, smart autofill login form, quick vault search.
 

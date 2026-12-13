@@ -1,5 +1,5 @@
 # Database Schema & Storage Architecture
-## PassVault — Encrypted Storage Schema (v1.0)
+## PassVault | Encrypted Storage Schema (v1.0)
 
 ---
 

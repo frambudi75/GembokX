@@ -1,5 +1,5 @@
 # Security, Architecture & Development Rules
-## PassVault — Panduan Pengembangan & Standar Keamanan (v1.0)
+## PassVault | Panduan Pengembangan & Standar Keamanan (v1.0)
 
 ---
 

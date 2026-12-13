@@ -1,4 +1,4 @@
-# 🔐 PassVault — Dokumentasi Lengkap (v1.0)
+# 🔐 PassVault | Dokumentasi Lengkap (v1.0)
 
 Aplikasi brankas dan manajemen kata sandi pribadi (*Personal Password Manager*) berbasis **PHP Native MVC**, **Tailwind CSS**, dan **MySQL/MariaDB**, dengan arsitektur keamanan **Zero-Knowledge Encryption** berbasis **Web Crypto API**. 
 
@@ -10,10 +10,10 @@ Mendukung deployment mudah di **XAMPP (Lokal)**, **cPanel / Shared Hosting**, da
 
 | No | Dokumen | Deskripsi |
 |:--:|---------|-----------|
-| 1 | [prd.md](prd.md) | **Product Requirements Document** — Spesifikasi lengkap seluruh fitur brankas, generator, dan modul keamanan |
-| 2 | [architecture.md](architecture.md) | **System Architecture** — Arsitektur kriptografi Zero-Knowledge, alur routing, struktur direktori MVC |
-| 3 | [schema.md](schema.md) | **Database Schema** — Struktur tabel MySQL penyimpanan ciphertext terenkripsi (AES-256-GCM) |
-| 4 | [rules.md](rules.md) | **Development Rules** — Aturan ketat keamanan OWASP, penanganan memori & standar UI Tailwind |
+| 1 | [prd.md](prd.md) | **Product Requirements Document**: Spesifikasi lengkap seluruh fitur brankas, generator, dan modul keamanan |
+| 2 | [architecture.md](architecture.md) | **System Architecture**: Arsitektur kriptografi Zero-Knowledge, alur routing, struktur direktori MVC |
+| 3 | [schema.md](schema.md) | **Database Schema**: Struktur tabel MySQL penyimpanan ciphertext terenkripsi (AES-256-GCM) |
+| 4 | [rules.md](rules.md) | **Development Rules**: Aturan ketat keamanan OWASP, penanganan memori & standar UI Tailwind |
 
 ---
 

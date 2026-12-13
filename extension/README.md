@@ -1,4 +1,4 @@
-# 🔌 PassVault Companion — Browser Extension (Manifest V3)
+# 🔌 PassVault Companion | Browser Extension (Manifest V3)
 
 Ekstensi browser resmi pendamping **PassVault** untuk Google Chrome, Microsoft Edge, Brave, dan browser berbasis Chromium lainnya.
 

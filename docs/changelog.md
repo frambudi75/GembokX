@@ -1,4 +1,4 @@
-# 📜 Changelog — PassVault Zero-Knowledge Password Manager
+# 📜 Changelog | PassVault Zero-Knowledge Password Manager
 
 Semua pembaruan dan catatan rilis PassVault dicatat secara kronologis dalam dokumen ini.
 
@@ -35,7 +35,7 @@ Semua pembaruan dan catatan rilis PassVault dicatat secara kronologis dalam doku
 - **Redis Cache Integration:** Menambahkan `App\Services\CacheService` dengan dukungan otomatis:
   1. Ekstensi native PHP `\Redis` jika tersedia.
   2. Pure PHP RESP Socket client murni tanpa dependensi eksternal untuk komunikasi langsung port 6379.
-  3. Seamless file-cache fallback jika Redis server tidak aktif sehingga aplikasi tidak pernah mengalami crash.
+  3. File-cache fallback otomatis jika Redis server tidak aktif sehingga aplikasi tetap berjalan tanpa crash.
 - **Microsecond User Lookups:** `SessionService::user()` kini di-cache dengan invalidasi otomatis saat profil atau role diubah.
 - **Database B-Tree Indexing:** Menambahkan indeks komposit dan indeks kolom tunggal pada:
   - `users`: `idx_user_username`, `idx_user_role_status`, `idx_user_created_at`.
@@ -65,7 +65,7 @@ Semua pembaruan dan catatan rilis PassVault dicatat secara kronologis dalam doku
 - **Peer-to-Peer Vault Sharing:** Bagikan kredensial langsung antar akun pengguna PassVault.
 
 ### 🖨️ Printable Emergency Kit PDF
-- Lembar pemulihan fisik berstandar perbankan di rute `/emergency-kit` siap dicetak atau disimpan sebagai PDF.
+- Lembar pemulihan fisik terstruktur di rute `/emergency-kit` siap dicetak atau disimpan sebagai PDF.
 - Memuat QR Code login, token pemulihan, salt KDF, dan instruksi pembukaan brankas.
 
 ### 🕵️ HaveIBeenPwned (HIBP) k-Anonymity Dark Web Checker
