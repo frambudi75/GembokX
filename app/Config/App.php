@@ -26,6 +26,11 @@ class App {
                     [$key, $val] = explode('=', $line, 2);
                     $key = trim($key);
                     $val = trim($val);
+                    $isQuoted = (str_starts_with($val, '"') && str_ends_with($val, '"'))
+                        || (str_starts_with($val, "'") && str_ends_with($val, "'"));
+                    if (!$isQuoted && str_contains($val, '#')) {
+                        $val = trim(explode('#', $val, 2)[0]);
+                    }
                     $val = trim($val, "\"'");
                     self::$env[$key] = $val;
                     if (!isset($_SERVER[$key])) {
@@ -59,6 +64,16 @@ class App {
 
         // 3. Fallback ke $_SERVER atau default
         return $_SERVER[$key] ?? $default;
+    }
+
+    public static function setEnv(string $key, string $value): void {
+        if (!self::$booted) {
+            self::boot();
+        }
+        self::$env[$key] = $value;
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+        putenv("{$key}={$value}");
     }
 
     public static function isDebug(): bool {

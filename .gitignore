@@ -8,6 +8,8 @@
 # Cache & Storage
 /storage/cache/*
 !/storage/cache/.gitkeep
+/storage/.app_key
+/storage/.app_key.lock
 
 # Temporary & Scratch Files
 /scratch/

@@ -128,6 +128,15 @@ $t->test('App::env returns default when key is missing', function () use ($t) {
 // ------------------------------------------------------------------
 echo "\n[App\\Config\\Security]\n";
 
+$t->test('Security::encrypt auto-generates persistent APP_KEY when missing', function () use ($t) {
+    $enc = \App\Config\Security::encrypt('auto-key-check');
+    $dec = \App\Config\Security::decrypt($enc);
+    $t->assertSame('auto-key-check', $dec);
+    $appKey = (string) \App\Config\App::env('APP_KEY', '');
+    $t->assertSame(64, strlen($appKey), 'Auto-generated APP_KEY should be 64 hex chars');
+    $t->assertTrue(ctype_xdigit($appKey), 'Auto-generated APP_KEY should be hexadecimal');
+});
+
 $t->test('Security::encrypt and decrypt roundtrip succeeds', function () use ($t) {
     $secret = 'JBSWY3DPEHPK3PXP';
     $enc = \App\Config\Security::encrypt($secret);

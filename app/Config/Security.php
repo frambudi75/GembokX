@@ -41,11 +41,84 @@ class Security {
     }
 
     private static function getAppKey(): string {
-        $key = App::env('APP_KEY');
-        if (empty($key)) {
-            $key = 'gembokx_default_server_secret_fallback_key_2026';
+        $key = trim((string) App::env('APP_KEY', ''));
+        if ($key === '') {
+            $key = self::ensurePersistentAppKey();
         }
-        return hash('sha256', (string) $key, true);
+        return hash('sha256', $key, true);
+    }
+
+    /**
+     * Auto-generate APP_KEY 256-bit (64 hex) secara persisten saat setup awal jika belum diisi.
+     * Menggunakan file lock agar aman dari race condition saat request awal bersamaan.
+     */
+    private static function ensurePersistentAppKey(): string {
+        $rootDir = dirname(__DIR__, 2);
+        $storageDir = $rootDir . DIRECTORY_SEPARATOR . 'storage';
+        if (!is_dir($storageDir)) {
+            @mkdir($storageDir, 0750, true);
+        }
+
+        $keyFile = $storageDir . DIRECTORY_SEPARATOR . '.app_key';
+        $lockFile = $storageDir . DIRECTORY_SEPARATOR . '.app_key.lock';
+        $envFile = $rootDir . DIRECTORY_SEPARATOR . '.env';
+
+        $lockHandle = @fopen($lockFile, 'c');
+        if ($lockHandle !== false) {
+            @flock($lockHandle, LOCK_EX);
+        }
+
+        try {
+            // Double-check .env setelah memperoleh lock
+            if (is_file($envFile) && is_readable($envFile)) {
+                $envContent = (string) file_get_contents($envFile);
+                if (preg_match('/^\s*APP_KEY\s*=\s*([^\r\n#]+)/m', $envContent, $m)) {
+                    $existing = trim($m[1], " \t\"'");
+                    if ($existing !== '') {
+                        App::setEnv('APP_KEY', $existing);
+                        return $existing;
+                    }
+                }
+            }
+
+            // Double-check storage/.app_key
+            if (is_file($keyFile) && is_readable($keyFile)) {
+                $stored = trim((string) file_get_contents($keyFile));
+                if ($stored !== '') {
+                    App::setEnv('APP_KEY', $stored);
+                    return $stored;
+                }
+            }
+
+            // Generate APP_KEY baru 256-bit
+            $newKey = bin2hex(random_bytes(32));
+
+            // Simpan ke .env jika file .env ada dan dapat ditulis
+            if (is_file($envFile) && is_writable($envFile)) {
+                $envContent = (string) file_get_contents($envFile);
+                if (preg_match('/^\s*APP_KEY\s*=.*$/m', $envContent)) {
+                    $updated = preg_replace('/^\s*APP_KEY\s*=.*$/m', 'APP_KEY=' . $newKey, $envContent, 1);
+                } else {
+                    $updated = rtrim($envContent) . "\nAPP_KEY=" . $newKey . "\n";
+                }
+                if ($updated !== null) {
+                    @file_put_contents($envFile, $updated, LOCK_EX);
+                }
+            }
+
+            // Simpan juga salinan persisten di storage/.app_key (izin 0600)
+            if (@file_put_contents($keyFile, $newKey . "\n", LOCK_EX) !== false) {
+                @chmod($keyFile, 0600);
+            }
+
+            App::setEnv('APP_KEY', $newKey);
+            return $newKey;
+        } finally {
+            if ($lockHandle !== false) {
+                @flock($lockHandle, LOCK_UN);
+                @fclose($lockHandle);
+            }
+        }
     }
 
     /**
