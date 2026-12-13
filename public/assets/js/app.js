@@ -143,18 +143,6 @@ const SecurityShield = (() => {
     'use strict';
 
     let devToolsOpened = false;
-    let idleTimer = null;
-    const IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 Menit Inactivity Auto-Lock
-
-    const resetIdleTimer = () => {
-        if (idleTimer) clearTimeout(idleTimer);
-        idleTimer = setTimeout(() => {
-            if (typeof VaultApp !== 'undefined' && typeof VaultApp.lockVault === 'function') {
-                AppToast.show('Brankas terkunci otomatis karena tidak ada aktivitas.', 'info');
-                VaultApp.lockVault();
-            }
-        }, IDLE_TIMEOUT_MS);
-    };
 
     const init = () => {
         // 1. Blokir Menu Klik Kanan pada elemen antarmuka (kecuali saat mengetik di input text/textarea)
@@ -177,8 +165,6 @@ const SecurityShield = (() => {
                 e.preventDefault();
                 AppToast.show('🛡️ Akses Inspect Element dicegah oleh kebijakan keamanan.', 'error', 2500);
             }
-
-            resetIdleTimer();
         });
 
         // 3. Deteksi Pembukaan DevTools via Perubahan Dimensi Jendela
@@ -199,12 +185,6 @@ const SecurityShield = (() => {
                 }
             }
         }, 1500);
-
-        // 4. Inactivity Listener
-        ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
-            window.addEventListener(evt, resetIdleTimer, { passive: true });
-        });
-        resetIdleTimer();
     };
 
     return { init };

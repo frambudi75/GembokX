@@ -58,6 +58,17 @@ class SettingsController {
      */
     public function disable2fa(): void {
         $userId = SessionService::userId();
+        $user = User::findById($userId);
+        $raw = file_get_contents('php://input');
+        $data = json_decode($raw, true) ?: $_POST;
+        $totpCode = trim($data['totp_code'] ?? '');
+
+        if (!empty($user['totp_enabled']) && !empty($user['totp_secret'])) {
+            if (empty($totpCode) || !TotpService::verifyCode($user['totp_secret'], $totpCode)) {
+                Router::json(['success' => false, 'message' => 'Masukkan kode 6-digit TOTP yang valid untuk menonaktifkan 2FA.'], 401);
+            }
+        }
+
         User::disable2fa($userId);
         ActivityLog::log($userId, '2fa_disabled');
 
@@ -309,8 +320,8 @@ class SettingsController {
         $data = json_decode($raw, true) ?: $_POST;
 
         $webhookUrl = trim($data['webhook_url'] ?? '');
-        if (!empty($webhookUrl) && !filter_var($webhookUrl, FILTER_VALIDATE_URL)) {
-            Router::json(['success' => false, 'message' => 'Format Webhook URL Discord tidak valid.'], 400);
+        if (!empty($webhookUrl) && !\App\Services\DiscordNotifier::isValidWebhookUrl($webhookUrl)) {
+            Router::json(['success' => false, 'message' => 'Webhook URL harus menggunakan HTTPS resmi Discord (https://discord.com/api/webhooks/...).'], 400);
         }
 
         User::updateDiscordWebhook($userId, !empty($webhookUrl) ? $webhookUrl : null);
@@ -338,8 +349,8 @@ class SettingsController {
             $webhookUrl = trim($user['discord_webhook_url'] ?? '');
         }
 
-        if (empty($webhookUrl) || !filter_var($webhookUrl, FILTER_VALIDATE_URL)) {
-            Router::json(['success' => false, 'message' => 'Masukkan Webhook URL Discord yang valid.'], 400);
+        if (!\App\Services\DiscordNotifier::isValidWebhookUrl($webhookUrl)) {
+            Router::json(['success' => false, 'message' => 'Masukkan Webhook URL Discord HTTPS yang valid (https://discord.com/api/webhooks/...).'], 400);
         }
 
         $user = User::findById($userId);

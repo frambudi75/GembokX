@@ -67,12 +67,33 @@ class ShareController {
     public function consumeSecret(string $token): void {
         $pdo = Database::getConnection();
 
-        // Bersihkan tautan kadaluarsa terlebih dahulu
-        $pdo->query("DELETE FROM secret_links WHERE expires_at < NOW() OR views_left <= 0");
+        $row = null;
+        $pdo->beginTransaction();
+        try {
+            // Bersihkan tautan kadaluarsa terlebih dahulu
+            $pdo->exec("DELETE FROM secret_links WHERE expires_at < NOW() OR views_left <= 0");
 
-        $stmt = $pdo->prepare("SELECT * FROM secret_links WHERE link_token = ? AND views_left > 0 LIMIT 1");
-        $stmt->execute([$token]);
-        $row = $stmt->fetch();
+            $stmt = $pdo->prepare("SELECT * FROM secret_links WHERE link_token = ? AND views_left > 0 LIMIT 1 FOR UPDATE");
+            $stmt->execute([$token]);
+            $row = $stmt->fetch();
+
+            if ($row) {
+                // Musnahkan (burn) segera dari server secara atomik setelah dibaca 1 kali
+                $del = $pdo->prepare("DELETE FROM secret_links WHERE id = ?");
+                $del->execute([$row['id']]);
+            }
+
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('ShareController::consumeSecret error: ' . $e->getMessage());
+            Router::json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat membaca tautan rahasia.'
+            ], 500);
+        }
 
         if (!$row) {
             Router::json([
@@ -80,10 +101,6 @@ class ShareController {
                 'message' => 'Tautan rahasia ini sudah hangus (sudah dibuka sebelumnya) atau telah kadaluarsa.'
             ], 404);
         }
-
-        // Musnahkan (burn) segera dari server setelah dibaca 1 kali
-        $del = $pdo->prepare("DELETE FROM secret_links WHERE id = ?");
-        $del->execute([$row['id']]);
 
         Router::json([
             'success' => true,

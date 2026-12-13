@@ -17,8 +17,13 @@ const VaultCrypto = (() => {
 
     // Helper Konversi ArrayBuffer <-> Base64 / Hex
     const bufferToBase64 = (buf) => {
-        const bin = String.fromCharCode(...new Uint8Array(buf));
-        return window.btoa(bin);
+        const bytes = new Uint8Array(buf);
+        const chunkSize = 0x8000;
+        const chunks = [];
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+            chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize)));
+        }
+        return window.btoa(chunks.join(''));
     };
 
     const base64ToBuffer = (b64) => {
@@ -236,11 +241,13 @@ const VaultCrypto = (() => {
      */
     const generateRecoveryCode = () => {
         const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const randomValues = new Uint32Array(16);
+        window.crypto.getRandomValues(randomValues);
         const segments = [];
         for (let s = 0; s < 4; s++) {
             let seg = '';
             for (let i = 0; i < 4; i++) {
-                const randIndex = Math.floor(Math.random() * chars.length);
+                const randIndex = randomValues[s * 4 + i] % chars.length;
                 seg += chars[randIndex];
             }
             segments.push(seg);

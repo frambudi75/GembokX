@@ -69,7 +69,11 @@ class AdminUserController {
         $vaultKeyIv = trim($data['vault_key_iv'] ?? '');
         $recoveryCode = trim($data['recovery_code'] ?? '');
 
-        if (empty($email) || empty($username) || empty($authKey) || empty($encryptedVaultKey) || empty($vaultKeyIv)) {
+        if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Router::json(['success' => false, 'message' => 'Format email tidak valid.'], 400);
+        }
+
+        if (empty($username) || empty($authKey) || empty($encryptedVaultKey) || empty($vaultKeyIv)) {
             Router::json(['success' => false, 'message' => 'Email, Username, dan Kunci Enkripsi wajib terisi.'], 400);
         }
 
@@ -101,7 +105,8 @@ class AdminUserController {
                 'user_id' => $newUserId
             ]);
         } catch (\Exception $e) {
-            Router::json(['success' => false, 'message' => 'Gagal membuat pengguna: ' . $e->getMessage()], 500);
+            error_log('AdminUserController::createUser error: ' . $e->getMessage());
+            Router::json(['success' => false, 'message' => 'Gagal membuat pengguna. Silakan periksa data dan coba kembali.'], 500);
         }
     }
 

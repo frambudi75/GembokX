@@ -94,7 +94,8 @@ class ApiVaultController {
                 'item' => $savedItem
             ]);
         } catch (\Exception $e) {
-            Router::json(['success' => false, 'message' => 'Gagal menyimpan item: ' . $e->getMessage()], 500);
+            error_log('ApiVaultController::saveItem error: ' . $e->getMessage());
+            Router::json(['success' => false, 'message' => 'Gagal menyimpan item ke brankas.'], 500);
         }
     }
 

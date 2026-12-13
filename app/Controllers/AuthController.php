@@ -84,10 +84,6 @@ class AuthController {
 
         // Cek Rate Limiter
         if (RateLimiter::isLocked($email)) {
-            $lockedUser = User::findByEmail($email);
-            if ($lockedUser) {
-                ActivityLog::log($lockedUser['id'], 'account_locked');
-            }
             Router::json([
                 'success' => false,
                 'message' => 'Terlalu banyak percobaan gagal. Akun dikunci sementara selama 15 menit.'
@@ -96,9 +92,9 @@ class AuthController {
 
         $user = User::findByEmail($email);
         if (!$user || !password_verify($authKey, $user['auth_hash'])) {
-            RateLimiter::recordFailure($email);
+            $justLocked = RateLimiter::recordFailure($email);
             if ($user) {
-                ActivityLog::log($user['id'], 'login_failed');
+                ActivityLog::log($user['id'], $justLocked ? 'account_locked' : 'login_failed');
             }
             Router::json(['success' => false, 'message' => 'Email atau Master Password salah.'], 401);
         }

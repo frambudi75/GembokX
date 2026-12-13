@@ -592,7 +592,13 @@
     }
 
     async function disable2fa() {
-        if (!confirm('Yakin ingin menonaktifkan Autentikasi Dua Faktor (2FA)?')) return;
+        const totpCode = prompt('Masukkan kode 6-digit TOTP dari aplikasi Authenticator Anda untuk menonaktifkan 2FA:');
+        if (totpCode === null) return;
+        const cleanCode = totpCode.trim();
+        if (!/^\d{6}$/.test(cleanCode)) {
+            AppToast.show('Kode TOTP harus berupa 6 digit angka.', 'error');
+            return;
+        }
 
         try {
             const res = await fetch(window.PV_CONFIG.routes.disable2fa, {
@@ -602,7 +608,7 @@
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': window.PV_CONFIG.csrfToken
                 },
-                body: JSON.stringify({ csrf_token: window.PV_CONFIG.csrfToken })
+                body: JSON.stringify({ totp_code: cleanCode, csrf_token: window.PV_CONFIG.csrfToken })
             });
 
             const data = await res.json();

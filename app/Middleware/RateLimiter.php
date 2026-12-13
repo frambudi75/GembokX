@@ -32,7 +32,7 @@ class RateLimiter {
         }
     }
 
-    public static function recordFailure(string $email): void {
+    public static function recordFailure(string $email): bool {
         try {
             $pdo = Database::getConnection();
             $stmt = $pdo->prepare("SELECT id, failed_login_attempts FROM users WHERE email = ? LIMIT 1");
@@ -42,17 +42,21 @@ class RateLimiter {
             if ($user) {
                 $attempts = $user['failed_login_attempts'] + 1;
                 $lockedUntil = null;
+                $justLocked = false;
 
                 if ($attempts >= self::MAX_ATTEMPTS) {
                     $lockedUntil = date('Y-m-d H:i:s', time() + self::LOCKOUT_SECONDS);
+                    $justLocked = true;
                 }
 
                 $update = $pdo->prepare("UPDATE users SET failed_login_attempts = ?, locked_until = ? WHERE id = ?");
                 $update->execute([$attempts, $lockedUntil, $user['id']]);
+                return $justLocked;
             }
         } catch (\PDOException) {
             // Abaikan kegagalan logging rate limiter
         }
+        return false;
     }
 
     public static function reset(string $email): void {

@@ -179,7 +179,7 @@ class CacheService {
         $content = @file_get_contents($path);
         if (!$content) return $default;
 
-        $data = @unserialize($content);
+        $data = @unserialize($content, ['allowed_classes' => false]);
         if (!$data || !is_array($data) || !isset($data['expires_at'], $data['payload'])) {
             @unlink($path);
             return $default;

@@ -77,7 +77,7 @@ async function tryFetchItems() {
 
     // Check if user is logged into PassVault
     try {
-        const res = await fetch('http://localhost/pwd/api/items', { credentials: 'include' });
+        const res = await fetch('http://localhost/GembokX/api/vault/sync', { credentials: 'include' });
         if (!res.ok) {
             renderLoggedOut(listEl);
             return;
@@ -98,7 +98,7 @@ function renderLoggedOut(listEl) {
     listEl.innerHTML = `
         <div class="empty-hint">
             <p style="margin-bottom: 8px;">Brankas terkunci atau belum dibuka.</p>
-            <a href="http://localhost/pwd/vault" target="_blank" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 11px;">
+            <a href="http://localhost/GembokX/vault" target="_blank" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 11px;">
                 Buka Tab PassVault ↗
             </a>
         </div>

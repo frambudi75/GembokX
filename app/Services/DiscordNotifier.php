@@ -6,6 +6,33 @@ use App\Config\App;
 
 class DiscordNotifier {
     /**
+     * Validasi bahwa URL webhook adalah endpoint resmi Discord HTTPS (mencegah SSRF)
+     */
+    public static function isValidWebhookUrl(string $url): bool {
+        if (empty($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+            return false;
+        }
+        $parts = parse_url($url);
+        if (!is_array($parts)) {
+            return false;
+        }
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $host = strtolower($parts['host'] ?? '');
+        $path = $parts['path'] ?? '';
+
+        if ($scheme !== 'https') {
+            return false;
+        }
+
+        $allowedHosts = ['discord.com', 'discordapp.com', 'ptb.discord.com', 'canary.discord.com'];
+        if (!in_array($host, $allowedHosts, true)) {
+            return false;
+        }
+
+        return str_starts_with($path, '/api/webhooks/');
+    }
+
+    /**
      * Kirim notifikasi keamanan Discord untuk pengguna tertentu
      */
     public static function sendForUser(int $userId, string $eventType, array $extra = []): bool {
@@ -19,7 +46,7 @@ class DiscordNotifier {
                 $webhookUrl = App::env('DISCORD_SECURITY_WEBHOOK_URL', '');
             }
 
-            if (empty($webhookUrl) || !filter_var($webhookUrl, FILTER_VALIDATE_URL)) {
+            if (!self::isValidWebhookUrl((string) $webhookUrl)) {
                 return false;
             }
 
@@ -42,7 +69,7 @@ class DiscordNotifier {
      * Kirim payload Discord Embed via HTTP POST Webhook
      */
     public static function send(string $webhookUrl, string $eventType, array $data): bool {
-        if (!filter_var($webhookUrl, FILTER_VALIDATE_URL)) {
+        if (!self::isValidWebhookUrl($webhookUrl)) {
             return false;
         }
 

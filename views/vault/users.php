@@ -297,7 +297,7 @@
                         }
                     </td>
                     <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="font-bold text-gray-900 dark:text-white">${u.items_count || 0}</span> <span class="text-gray-400">item</span>
+                        <span class="font-bold text-gray-900 dark:text-white">${u.total_items ?? u.items_count ?? 0}</span> <span class="text-gray-400">item</span>
                     </td>
                     <td class="py-3 px-4 whitespace-nowrap text-gray-400 text-[11px]">
                         ${formatDate(u.created_at)}

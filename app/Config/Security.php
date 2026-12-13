@@ -69,9 +69,12 @@ class Security {
             return null;
         }
         [$b64Iv, $b64Tag, $b64Cipher] = $parts;
-        $iv = base64_decode($b64Iv);
-        $tag = base64_decode($b64Tag);
-        $ciphertext = base64_decode($b64Cipher);
+        $iv = base64_decode($b64Iv, true);
+        $tag = base64_decode($b64Tag, true);
+        $ciphertext = base64_decode($b64Cipher, true);
+        if ($iv === false || $tag === false || $ciphertext === false || strlen($iv) !== 12 || strlen($tag) !== 16) {
+            return null;
+        }
         $key = self::getAppKey();
         $decrypted = openssl_decrypt($ciphertext, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag);
         return $decrypted !== false ? $decrypted : null;
