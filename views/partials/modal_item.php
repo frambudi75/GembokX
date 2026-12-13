@@ -1,5 +1,5 @@
 <!-- Modal Tambah / Edit Item Brankas -->
-<div id="item-modal" class="modal-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+<div id="item-modal" class="modal-backdrop fixed inset-0 z-40 bg-black/70 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl relative my-auto sm:my-8 max-h-[90vh] overflow-y-auto">
         
         <!-- Header -->

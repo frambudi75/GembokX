@@ -1,5 +1,5 @@
 <!-- Modal Sheet Filter Folder untuk Mobile / Tablet -->
-<div id="folder-sheet-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
+<div id="folder-sheet-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white dark:bg-gray-900 border-t sm:border border-gray-200 dark:border-gray-800 rounded-t-2xl sm:rounded-2xl max-w-sm w-full p-5 shadow-2xl relative max-h-[85vh] flex flex-col">
         <!-- Header -->
         <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800">

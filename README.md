@@ -1,4 +1,4 @@
-# 🔐 GembokX — Enterprise-Grade Zero-Knowledge Password Manager
+# 🔐 GembokX | Self-Hosted Zero-Knowledge Password Manager
 
 <div align="center">
 
@@ -80,7 +80,7 @@ sequenceDiagram
 - Fitur Favorit, Filter Kategori instan, pencarian cepat, dan organisasi berbasis Folder.
 
 ### 2. ⚡ Redis Cache & DB Indexing
-- **Redis Acceleration:** Cache memori ultra-cepat untuk profil pengguna, sesi, dan status sistem dengan latensi < 0.5ms.
+- **Redis Acceleration:** Cache memori cepat untuk profil pengguna, sesi, dan status sistem.
 - **Resilient Fallback:** Memiliki engine client RESP murni berbasis socket PHP, sehingga otomatis beralih (*graceful fallback*) ke file cache jika Redis tidak aktif tanpa menimbulkan error.
 - **Database B-Tree Indexing:** Indeks komposit optimal pada tabel `users`, `vault_items`, `folders`, `shared_items`, dan `secret_links`.
 
@@ -97,7 +97,7 @@ sequenceDiagram
 - **Peer Sharing:** Bagikan kredensial langsung antar akun pengguna GembokX secara aman.
 
 ### 6. 🖨️ Printable Emergency Kit PDF
-- Lembar pemulihan fisik berstandar perbankan yang dapat dicetak atau disimpan sebagai PDF di menu `/emergency-kit`.
+- Lembar pemulihan fisik terstruktur yang dapat dicetak atau disimpan sebagai PDF di menu `/emergency-kit`.
 - Memuat QR Code login, Recovery Key darurat, Token verifikasi, dan instruksi pembukaan brankas.
 
 ### 7. ⏱️ Auto-Clear Clipboard
@@ -114,7 +114,7 @@ sequenceDiagram
 
 ### 10. 🖼️ Smart 10MB Avatar Auto-Compression
 - Unggah foto profil hingga ukuran **10 Megabytes**.
-- Otomatis dipotong simetris 1:1 (*square crop*) dan dikompresi menjadi format **WebP ultra-ringan (< 40 KB)** menggunakan Canvas API browser dan PHP GD engine.
+- Otomatis dipotong simetris 1:1 (*square crop*) dan dikompresi menjadi format **WebP ringan (< 40 KB)** menggunakan Canvas API browser dan PHP GD engine.
 
 ### 11. 🔐 Two-Factor Authentication (2FA TOTP)
 - Kompatibel dengan Google Authenticator, Microsoft Authenticator, Authy, dan 1Password melalui scan Barcode QR instan.

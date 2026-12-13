@@ -1,5 +1,5 @@
 <!-- Modal Detail Item Brankas -->
-<div id="detail-modal" class="modal-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+<div id="detail-modal" class="modal-backdrop fixed inset-0 z-40 bg-black/70 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative my-auto sm:my-8 max-h-[90vh] overflow-y-auto">
         
         <!-- Header -->
@@ -32,7 +32,7 @@
                 <button type="button" id="detail-delete-btn" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:text-white hover:bg-rose-600 rounded-xl transition border border-rose-200 dark:border-rose-900/60">
                     Hapus
                 </button>
-                <button type="button" onclick="VaultApp.createSecretShareLink()" class="px-3 py-2 text-xs font-semibold text-purple-600 hover:text-white hover:bg-purple-600 dark:text-purple-400 dark:hover:text-white rounded-xl transition border border-purple-200 dark:border-purple-900/60 flex items-center space-x-1" title="Buat Tautan Rahasia Sekali Pakai">
+                <button type="button" onclick="VaultApp.createSecretShareLink()" class="px-3 py-2 text-xs font-semibold text-blue-600 hover:text-white hover:bg-blue-600 dark:text-blue-400 dark:hover:text-white rounded-xl transition border border-blue-200 dark:border-blue-900/60 flex items-center space-x-1" title="Buat Tautan Rahasia Sekali Pakai">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
                     <span>Bagikan</span>
                 </button>

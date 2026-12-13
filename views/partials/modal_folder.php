@@ -1,5 +1,5 @@
 <!-- Modal Tambah Folder Baru -->
-<div id="folder-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
+<div id="folder-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800">
             <h3 class="text-base font-bold text-gray-900 dark:text-white">Tambah Folder Baru</h3>

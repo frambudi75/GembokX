@@ -1,5 +1,5 @@
 <!-- Modal Bottom Sheet Menu Pengguna & Profil Mobile (PWA) -->
-<div id="user-menu-sheet" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
+<div id="user-menu-sheet" class="modal-backdrop fixed inset-0 z-50 bg-black/70 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white dark:bg-gray-900 border-t sm:border border-gray-200 dark:border-gray-800 rounded-t-2xl sm:rounded-2xl max-w-sm w-full p-5 shadow-2xl relative max-h-[90vh] flex flex-col">
         <!-- Sheet Handle (Mobile Indicator) -->
         <div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-3 sm:hidden"></div>

@@ -13,7 +13,7 @@ class VaultController {
         $user = User::findById(SessionService::userId());
 
         View::render('vault/index', [
-            'title' => 'Brankas Saya — GembokX',
+            'title' => 'Brankas Saya | GembokX',
             'user' => $user,
             'vaultKey' => [
                 'encrypted' => $user['encrypted_vault_key'],
@@ -33,7 +33,7 @@ class VaultController {
         $user = User::findById(SessionService::userId());
 
         View::render('vault/audit', [
-            'title' => 'Audit Keamanan Sandi — GembokX',
+            'title' => 'Audit Keamanan Sandi | GembokX',
             'user' => $user,
             'vaultKey' => [
                 'encrypted' => $user['encrypted_vault_key'],
@@ -53,7 +53,7 @@ class VaultController {
         $folders = Folder::getAllByUser($user['id']);
 
         View::render('vault/settings', [
-            'title' => 'Pengaturan Akun & Keamanan — GembokX',
+            'title' => 'Pengaturan Akun & Keamanan | GembokX',
             'user' => $user,
             'folders' => $folders,
             'vaultKey' => [
@@ -75,7 +75,7 @@ class VaultController {
         $user = User::findById((int) SessionService::userId());
 
         View::render('vault/emergency_kit', [
-            'title' => 'Lembar Pemulihan Darurat (Emergency Kit) — GembokX',
+            'title' => 'Lembar Pemulihan Darurat (Emergency Kit) | GembokX',
             'user' => $user
         ], null);
     }

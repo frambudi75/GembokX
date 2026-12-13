@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $e($title ?? 'GembokX — Password Manager') ?></title>
+    <title><?= $e($title ?? 'GembokX | Password Manager') ?></title>
     <meta name="csrf-token" content="<?= $csrf_token() ?>">
     <!-- Favicon & Touch Icon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?= $url('/assets/img/favicon.png?v=2.0') ?>">
@@ -209,7 +209,7 @@
     </div>
 
     <!-- Mobile Bottom Navigation Bar (Fixed for phone/tablet, hidden on desktop lg) -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 pb-[env(safe-area-inset-bottom,0px)] shadow-lg transition-colors">
+    <nav class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pb-[env(safe-area-inset-bottom,0px)] shadow-lg transition-colors">
         <div class="grid grid-cols-5 h-16 max-w-md mx-auto items-center text-center">
             <!-- 1. Vault -->
             <button type="button" onclick="VaultApp.setFilter('all'); window.scrollTo({top: 0, behavior: 'smooth'});" class="flex flex-col items-center justify-center py-1 text-blue-600 dark:text-blue-400 hover:opacity-80 transition">

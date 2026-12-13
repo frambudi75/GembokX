@@ -14,7 +14,7 @@ class AuthController {
     public function showLogin(): void {
         AuthMiddleware::guestOnly();
         View::render('vault/login', [
-            'title' => 'Masuk ke Brankas — GembokX'
+            'title' => 'Masuk ke Brankas | GembokX'
         ], 'auth');
     }
 

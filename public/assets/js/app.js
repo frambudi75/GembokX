@@ -162,7 +162,7 @@ function updateItemPasswordStrength(password) {
     } else {
         bar.style.width = '100%';
         bar.className = 'h-full bg-emerald-500 transition-all duration-300';
-        text.textContent = `Sangat Kuat (${entropy} bits • astronomis)`;
+        text.textContent = `Sangat Kuat (${entropy} bits)`;
         text.className = 'text-[11px] font-semibold text-emerald-500';
     }
 }

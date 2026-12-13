@@ -44,8 +44,8 @@
         <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-xs">
             <span class="text-xs text-gray-400 block font-medium">Administrator</span>
             <div class="flex items-center justify-between mt-2">
-                <span id="stat-admin-users" class="text-2xl font-bold text-purple-600 dark:text-purple-400">-</span>
-                <span class="p-2 bg-purple-50 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 rounded-xl">
+                <span id="stat-admin-users" class="text-2xl font-bold text-blue-600 dark:text-blue-400">-</span>
+                <span class="p-2 bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 rounded-xl">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
                 </span>
             </div>
@@ -112,7 +112,7 @@
             <div>
                 <div class="flex items-center space-x-2">
                     <h3 class="text-sm font-bold text-gray-900 dark:text-white">Pengaturan Sistem: Notifikasi Keamanan Discord</h3>
-                    <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/50 rounded">Global</span>
+                    <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50 rounded">Global</span>
                     <?php if (!empty($systemDiscordWebhook)): ?>
                         <span id="sys-discord-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
                             Aktif Terhubung
@@ -135,7 +135,7 @@
                 <div class="flex flex-col sm:flex-row gap-2">
                     <input type="url" id="system-discord-webhook-url" value="<?= $e($systemDiscordWebhook ?? '') ?>" placeholder="https://discord.com/api/webhooks/..." class="flex-1 px-3.5 py-2 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-gray-900 dark:text-white font-mono">
                     <div class="flex items-center space-x-2">
-                        <button type="button" onclick="handleSystemDiscordTest()" id="btn-test-sys-discord" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-semibold transition">
+                        <button type="button" onclick="handleSystemDiscordTest()" id="btn-test-sys-discord" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800 rounded-xl text-xs font-semibold transition">
                             Kirim Uji Coba
                         </button>
                         <button type="submit" id="btn-save-sys-discord" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
@@ -150,7 +150,7 @@
 </div>
 
 <!-- Modal Tambah Pengguna Baru -->
-<div id="modal-add-user" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+<div id="modal-add-user" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-lg w-full border border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         <div class="p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
             <div>
@@ -222,7 +222,7 @@
 </div>
 
 <!-- Modal Info Kredensial Berhasil Dibuat -->
-<div id="modal-user-created-info" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+<div id="modal-user-created-info" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full border border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden p-6 space-y-4">
         <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -255,7 +255,7 @@
 </div>
 
 <!-- Modal Reset Master Password Pengguna -->
-<div id="modal-reset-password" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+<div id="modal-reset-password" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full border border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         <div class="p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
             <div>
@@ -361,7 +361,7 @@
                     </td>
                     <td class="py-3 px-4 whitespace-nowrap">
                         ${isAdmin 
-                            ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-900/50">Administrator</span>`
+                            ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50">Administrator</span>`
                             : `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Pengguna</span>`
                         }
                     </td>
@@ -394,7 +394,7 @@
                                 </button>
 
                                 <!-- Ubah Role -->
-                                <button type="button" onclick="toggleUserRole(${u.id}, '${isAdmin ? 'user' : 'admin'}')" class="p-1.5 text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition" title="Ubah Peran ke ${isAdmin ? 'Pengguna' : 'Admin'}">
+                                <button type="button" onclick="toggleUserRole(${u.id}, '${isAdmin ? 'user' : 'admin'}')" class="p-1.5 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition" title="Ubah Peran ke ${isAdmin ? 'Pengguna' : 'Admin'}">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
                                 </button>
 

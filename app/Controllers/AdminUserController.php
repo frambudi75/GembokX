@@ -30,7 +30,7 @@ class AdminUserController {
         $user = User::findById((int) SessionService::userId());
         $systemDiscordWebhook = SystemSetting::get('discord_webhook_url', '');
         View::render('vault/users', [
-            'title' => 'Manajemen Pengguna & Anggota — GembokX',
+            'title' => 'Manajemen Pengguna & Anggota | GembokX',
             'user' => $user,
             'systemDiscordWebhook' => $systemDiscordWebhook ?? '',
             'vaultKey' => [

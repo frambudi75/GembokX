@@ -75,7 +75,7 @@
                 <div class="flex items-center space-x-2">
                     <span class="text-xs text-gray-500 dark:text-gray-400">Peran Akun:</span>
                     <?php if (($user['role'] ?? 'user') === 'admin'): ?>
-                        <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-900/50 rounded">Administrator</span>
+                        <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50 rounded">Administrator</span>
                     <?php else: ?>
                         <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded">Pengguna</span>
                     <?php endif; ?>
@@ -180,7 +180,7 @@
     </div>
 
     <!-- Modal Konfirmasi Nonaktifkan 2FA -->
-    <div id="disable-2fa-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+    <div id="disable-2fa-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
         <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold text-gray-900 dark:text-white">Nonaktifkan 2FA (TOTP)</h3>
@@ -203,7 +203,7 @@
 
     <!-- Panel Khusus Administrator (Akses User Manager) -->
     <?php if (($user['role'] ?? 'user') === 'admin'): ?>
-    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-900/50 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center space-x-2">
                 <h3 class="text-sm font-bold text-gray-900 dark:text-white">Manajemen Pengguna & Rekan</h3>
@@ -327,7 +327,7 @@
                 <div class="flex items-center space-x-2">
                     <h3 class="text-sm font-bold text-gray-900 dark:text-white">Algoritma Derivasi Kunci Klien (KDF)</h3>
                     <?php if (($vaultKey['algorithm'] ?? 'pbkdf2') === 'argon2id'): ?>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
                             Argon2id (Memory-Hard WASM)
                         </span>
                     <?php else: ?>
@@ -374,7 +374,7 @@
         <div>
             <div class="flex items-center space-x-2">
                 <h3 class="text-sm font-bold text-gray-900 dark:text-white">Notifikasi Keamanan Discord</h3>
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300">
                     Dikelola Sistem
                 </span>
             </div>
@@ -383,7 +383,7 @@
             </p>
         </div>
         <?php if (($user['role'] ?? 'user') === 'admin'): ?>
-            <a href="<?= $url('/admin/users#system-settings') ?>" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition whitespace-nowrap">
+            <a href="<?= $url('/admin/users#system-settings') ?>" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-xs transition whitespace-nowrap">
                 Buka Pengaturan Sistem
             </a>
         <?php endif; ?>
