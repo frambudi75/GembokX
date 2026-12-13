@@ -25,9 +25,9 @@ Ekstensi ini menggunakan **Manifest V3** dan dapat di-load secara langsung tanpa
 4. Klik tombol **"Load unpacked"** (Muat ekstensi yang belum dibongkar).
 5. Pilih folder:
    ```
-   d:\xampp\htdocs\pwd\extension
+   d:\xampp\htdocs\GembokX\extension
    ```
-   *(Atau folder `extension` di dalam direktori PassVault Anda)*.
+   *(Atau folder `extension` di dalam direktori GembokX Anda)*.
 6. Ekstensi **PassVault Companion** akan muncul di toolbar browser Anda!
 7. Klik ikon pin (📌) agar PassVault selalu terlihat di taskbar/toolbar browser.
 
@@ -35,5 +35,5 @@ Ekstensi ini menggunakan **Manifest V3** dan dapat di-load secara langsung tanpa
 
 ## 🔒 Privasi & Keamanan
 - Berjalan 100% lokal di browser Anda.
-- Hanya berkomunikasi dengan backend PassVault lokal (`http://localhost/pwd`).
+- Hanya berkomunikasi dengan backend GembokX lokal (`http://localhost/GembokX/api/vault/sync`).
 - Menggunakan `crypto.getRandomValues()` bawaan Web Crypto API browser untuk memastikan keacakan kriptografis yang tidak dapat ditebak.

@@ -4,6 +4,19 @@ Semua pembaruan dan catatan rilis PassVault dicatat secara kronologis dalam doku
 
 ---
 
+## [v2.4.0] - 2026-12-13
+### 🛡️ Security Audit Fixes, PHP 8.5 Compatibility & Unit Testing
+- **CSPRNG Recovery Code & Safe Base64:** `VaultCrypto.generateRecoveryCode()` kini menggunakan `window.crypto.getRandomValues()`, dan `bufferToBase64()` memproses data secara chunked untuk mencegah stack overflow pada payload besar.
+- **Atomic Burn-After-Reading:** `ShareController::consumeSecret()` dibungkus transaksi database (`SELECT ... FOR UPDATE` + `DELETE` atomik) untuk mencegah race condition pembacaan ganda.
+- **Discord Webhook SSRF Protection:** Validasi ketat endpoint HTTPS resmi Discord (`https://discord.com/api/webhooks/...`) pada `DiscordNotifier` dan `SettingsController`.
+- **2FA Disable Verification:** Menonaktifkan 2FA kini mewajibkan verifikasi kode 6-digit TOTP aktif.
+- **Hardening Lainnya:** Strict `base64_decode` + validasi panjang IV/tag di `Security::decrypt()`, `allowed_classes => false` pada file cache `unserialize()`, validasi email pada `AdminUserController::createUser()`, penyembunyian detail exception internal dari respons HTTP 500, sinkronisasi timer auto-lock `VaultApp`, serta perbaikan kolom `total_items` di UI Admin Users.
+- **Docker HTTPS & Reverse Proxy:** Penambahan deteksi `X-Forwarded-Proto: https` di `Security` & `SessionService`, dukungan override `DB_USER` / `DB_PASS` di `docker-compose.yml`, serta profil opsional `caddy` (`docker/Caddyfile`) untuk TLS/HTTPS instan.
+- **PHP 8.5 Compatibility:** Menggunakan `Pdo\Mysql::ATTR_INIT_COMMAND` jika tersedia dan membersihkan deprecation `ReflectionProperty::setAccessible()`.
+- **Unit Test Suites:** Menambahkan `tests/unit_test.php` (20 test PHP) dan `tests/js_unit_test.mjs` (9 test JS) melengkapi `tests/ci_test.php`.
+
+---
+
 ## [v2.3.0] - 2026-10-20
 ### 🛡️ Critical Security Hardening & Anti-Exploit Infrastructure
 - **Server-Side AES-256-GCM TOTP Encryption:** Secret key 2FA kini dienkripsi secara simetris menggunakan AES-256-GCM dengan kunci master server `APP_KEY`, mencegah kebocoran 2FA jika database terekspos.

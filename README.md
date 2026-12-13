@@ -6,7 +6,7 @@
 
 **GembokX** adalah aplikasi manajemen kata sandi pribadi (*Personal & Team Password Manager*) mandiri (*self-hosted*) dengan arsitektur **True Zero-Knowledge Client-Side Encryption**, performa tinggi berbasis **Redis Cache & DB Indexing**, dukungan **WebAuthn Biometric Unlock**, **HaveIBeenPwned k-Anonymity**, **Burn-After-Reading Secret Sharing**, **Printable Emergency Kit**, **PWA**, serta **Browser Extension (Manifest V3)**.
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.1%2B%20%7C%208.2-777BB4?logo=php&logoColor=white)](https://php.net)
+[![PHP Version](https://img.shields.io/badge/PHP-8.1%2B%20%7C%208.5-777BB4?logo=php&logoColor=white)](https://php.net)
 [![Database](https://img.shields.io/badge/MariaDB-10.11%2B%20%7C%20MySQL%208.0-003545?logo=mariadb&logoColor=white)](https://mariadb.org)
 [![Redis](https://img.shields.io/badge/Redis-Cache%20%26%20RESP-DC382D?logo=redis&logoColor=white)](https://redis.io)
 [![Encryption](https://img.shields.io/badge/Encryption-AES--256--GCM-0284c7)](#-arsitektur-kriptografi-zero-knowledge)
@@ -197,18 +197,28 @@ GembokX menyertakan ekstensi browser lengkap yang siap dimuat ke **Google Chrome
 
 ### Opsi 2: Menjalankan dengan Docker Compose
 
-GembokX menyertakan konfigurasi container multi-layanan (**PHP-FPM/Nginx + MariaDB 10.11 + Redis 7**):
+GembokX menyertakan konfigurasi container multi-layanan (**Apache/PHP 8.5 + MariaDB 10.11 + Redis 7**, serta opsional **Caddy HTTPS**):
 
 ```bash
 # 1. Masuk ke direktori proyek
 cd GembokX
 
-# 2. Build dan jalankan seluruh container
-docker-compose up -d --build
+# 2. Salin .env.example ke .env dan sesuaikan variabel penting:
+#    - APP_KEY (64 hex karakter acak, misal: openssl rand -hex 32)
+#    - APP_ENV=production, APP_DEBUG=false, APP_URL=http://<IP_SERVER>:2035
+#    - DB_USER, DB_PASS (atau DOCKER_DB_PASS), dan DB_ROOT_PASS
+cp .env.example .env
 
-# 3. Akses GembokX di browser:
-# http://localhost:2035
+# 3. Build dan jalankan seluruh container (HTTP port 2035)
+docker compose up -d --build
+
+# (Opsional) Jalankan dengan Caddy HTTPS Reverse Proxy (port 2443)
+docker compose --profile https up -d
 ```
+
+Akses GembokX di browser:
+- HTTP: `http://localhost:2035`
+- HTTPS (jika mengaktifkan profil `https`): `https://localhost:2443`
 
 ---
 
@@ -289,14 +299,18 @@ GembokX/
 APP_NAME="GembokX"
 APP_ENV=local
 APP_DEBUG=true
-APP_URL=http://localhost/pwd
+APP_URL=http://localhost/GembokX
+APP_KEY=  # Generate dengan 64 hex karakter (misal: openssl rand -hex 32)
 
-# Database Settings
+# Database Settings (XAMPP default: root tanpa password)
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_NAME=passvault_db
 DB_USER=root
 DB_PASS=
+DOCKER_DB_PASS=change_this_db_password
+DB_ROOT_PASS=change_this_root_password
+HTTPS_PORT=2443
 
 # Session Lifetime (Menit)
 SESSION_LIFETIME=120
@@ -310,6 +324,29 @@ REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 REDIS_PASSWORD=
 REDIS_PREFIX="gembokx:"
+```
+
+> **Catatan Docker:** `docker-compose.yml` otomatis memakai `db:3306` untuk host database. Sebelum menjalankan `docker compose up -d` pertama kali, pastikan `APP_KEY`, `DB_USER`, `DB_PASS` (atau `DOCKER_DB_PASS`), dan `DB_ROOT_PASS` sudah diisi di `.env`. Jika keduanya ada, `DOCKER_DB_PASS` diprioritaskan.
+
+---
+
+## 🧪 Pengujian & Unit Tests
+
+GembokX dilengkapi suite pengujian otomatis tanpa dependensi eksternal:
+
+```bash
+# 1. CI Smoke Suite (Konfigurasi, TOTP, AES-256-GCM, Manifest, DB Self-Repair)
+php tests/ci_test.php
+
+# 2. PHP Unit Tests (Security, TotpService, CacheService, SessionService, Router, Models, RateLimiter, DiscordNotifier)
+php tests/unit_test.php
+
+# 3. JavaScript Unit Tests (PasswordGenerator & VaultCrypto Web Crypto)
+node tests/js_unit_test.mjs
+
+# Di dalam container Docker:
+docker exec gembokx_web php tests/ci_test.php
+docker exec gembokx_web php tests/unit_test.php
 ```
 
 ---
@@ -327,7 +364,7 @@ Anda dapat memverifikasi arsitektur Zero-Knowledge secara mandiri kapan saja:
 
 Proyek ini dirilis di bawah lisensi [MIT License](LICENSE). 
 Kontribusi, pelaporan bug, dan saran fitur sangat terbuka melalui GitHub Issues dan Pull Request di repositori:
-👉 **[https://github.com/frambudi75/PassVault.git](https://github.com/frambudi75/PassVault.git)**
+👉 **[https://github.com/frambudi75/GembokX.git](https://github.com/frambudi75/GembokX.git)**
 
 ---
 <div align="center">

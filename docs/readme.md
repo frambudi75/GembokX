@@ -29,11 +29,17 @@ Mendukung deployment mudah di **XAMPP (Lokal)**, **cPanel / Shared Hosting**, da
 
 ### 2. Menjalankan dengan Docker
 ```bash
-# Build dan jalankan container di background
-docker-compose up -d --build
+# Salin .env.example ke .env lalu isi APP_KEY, DB_USER, DB_PASS, DB_ROOT_PASS
+cp .env.example .env
+
+# Build dan jalankan container di background (HTTP port 2035)
+docker compose up -d --build
+
+# Atau aktifkan profil HTTPS Caddy (port 2443)
+docker compose --profile https up -d
 
 # Akses aplikasi di browser:
-# http://localhost:8080
+# http://localhost:2035  atau  https://localhost:2443
 ```
 
 ---
