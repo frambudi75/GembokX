@@ -277,8 +277,6 @@ $t->test('Router::getRoute resolves ?action= query parameter', function () use (
     $ref = new \ReflectionClass(\App\Helpers\Router::class);
     $pBase = $ref->getProperty('basePath');
     $pRoute = $ref->getProperty('currentRoute');
-    $pBase->setAccessible(true);
-    $pRoute->setAccessible(true);
 
     try {
         $pBase->setValue(null, null);
