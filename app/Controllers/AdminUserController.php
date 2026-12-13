@@ -3,6 +3,8 @@ namespace App\Controllers;
 
 use App\Models\User;
 use App\Models\ActivityLog;
+use App\Models\SystemSetting;
+use App\Services\DiscordNotifier;
 use App\Services\SessionService;
 use App\Middleware\AuthMiddleware;
 use App\Helpers\Router;
@@ -26,9 +28,11 @@ class AdminUserController {
      */
     public function index(): void {
         $user = User::findById((int) SessionService::userId());
+        $systemDiscordWebhook = SystemSetting::get('discord_webhook_url', '');
         View::render('vault/users', [
             'title' => 'Manajemen Pengguna & Anggota — GembokX',
             'user' => $user,
+            'systemDiscordWebhook' => $systemDiscordWebhook ?? '',
             'vaultKey' => [
                 'encrypted' => $user['encrypted_vault_key'] ?? '',
                 'iv' => $user['vault_key_iv'] ?? '',
@@ -182,5 +186,107 @@ class AdminUserController {
         ActivityLog::log(SessionService::userId(), "deleted_user_{$targetId}");
 
         Router::json(['success' => true, 'message' => 'Pengguna dan seluruh data brankasnya berhasil dihapus.']);
+    }
+
+    /**
+     * API: Reset Master Password Pengguna (Generate ulang kunci Zero-Knowledge)
+     */
+    public function resetPassword(): void {
+        $raw = file_get_contents('php://input');
+        $data = json_decode($raw, true) ?: $_POST;
+
+        $targetId = (int) ($data['id'] ?? 0);
+        $authKey = trim($data['auth_key'] ?? '');
+        $kdfSalt = trim($data['kdf_salt'] ?? '');
+        $kdfIterations = (int) ($data['kdf_iterations'] ?? 600000);
+        $encryptedVaultKey = trim($data['encrypted_vault_key'] ?? '');
+        $vaultKeyIv = trim($data['vault_key_iv'] ?? '');
+        $recoveryCode = trim($data['recovery_code'] ?? '');
+
+        if ($targetId <= 0) {
+            Router::json(['success' => false, 'message' => 'ID Pengguna tidak valid.'], 400);
+        }
+
+        if ($targetId === SessionService::userId()) {
+            Router::json(['success' => false, 'message' => 'Gunakan menu Pengaturan Akun untuk mengubah Master Password Anda sendiri.'], 400);
+        }
+
+        if (empty($authKey) || empty($kdfSalt) || empty($encryptedVaultKey) || empty($vaultKeyIv) || empty($recoveryCode)) {
+            Router::json(['success' => false, 'message' => 'Parameter kunci enkripsi baru tidak lengkap.'], 400);
+        }
+
+        $targetUser = User::findById($targetId);
+        if (!$targetUser) {
+            Router::json(['success' => false, 'message' => 'Pengguna tidak ditemukan.'], 404);
+        }
+
+        User::resetPasswordWithNewKeys(
+            $targetId,
+            $authKey,
+            $kdfSalt,
+            $kdfIterations,
+            $encryptedVaultKey,
+            $vaultKeyIv,
+            $recoveryCode
+        );
+
+        SessionService::clearUserCache($targetId);
+        ActivityLog::log(SessionService::userId(), "reset_password_user_{$targetId}");
+
+        Router::json([
+            'success' => true,
+            'message' => "Master Password untuk @{$targetUser['username']} berhasil direset."
+        ]);
+    }
+
+    /**
+     * API: Memperbarui Discord Webhook Sistem (Global untuk seluruh aktivitas akun)
+     */
+    public function updateSystemDiscord(): void {
+        $raw = file_get_contents('php://input');
+        $data = json_decode($raw, true) ?: $_POST;
+
+        $webhookUrl = trim($data['webhook_url'] ?? '');
+        if (!empty($webhookUrl) && !DiscordNotifier::isValidWebhookUrl($webhookUrl)) {
+            Router::json(['success' => false, 'message' => 'Webhook URL harus menggunakan HTTPS resmi Discord (https://discord.com/api/webhooks/...).'], 400);
+        }
+
+        SystemSetting::set('discord_webhook_url', !empty($webhookUrl) ? $webhookUrl : null);
+
+        Router::json([
+            'success' => true,
+            'message' => !empty($webhookUrl)
+                ? 'Webhook Discord Sistem berhasil disimpan! Seluruh aktivitas login & keamanan kini dikirim ke saluran ini.'
+                : 'Webhook Discord Sistem telah dinonaktifkan.'
+        ]);
+    }
+
+    /**
+     * API: Menguji Pengiriman Discord Webhook Sistem
+     */
+    public function testSystemDiscord(): void {
+        $raw = file_get_contents('php://input');
+        $data = json_decode($raw, true) ?: $_POST;
+
+        $webhookUrl = trim($data['webhook_url'] ?? '');
+        if (empty($webhookUrl)) {
+            $webhookUrl = trim((string) SystemSetting::get('discord_webhook_url', ''));
+        }
+
+        if (!DiscordNotifier::isValidWebhookUrl($webhookUrl)) {
+            Router::json(['success' => false, 'message' => 'Masukkan Webhook URL Discord HTTPS yang valid (https://discord.com/api/webhooks/...).'], 400);
+        }
+
+        $user = User::findById((int) SessionService::userId());
+        $ok = DiscordNotifier::send($webhookUrl, 'webhook_test', [
+            'user_email' => $user['email'] ?? 'admin@gembokx.local',
+            'user_name' => $user['username'] ?? 'admin'
+        ]);
+
+        if ($ok) {
+            Router::json(['success' => true, 'message' => 'Notifikasi uji coba sistem berhasil dikirim ke saluran Discord Anda!']);
+        } else {
+            Router::json(['success' => false, 'message' => 'Gagal mengirim ke Discord. Periksa izin saluran atau format URL Webhook.'], 500);
+        }
     }
 }

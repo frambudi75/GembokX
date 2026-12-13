@@ -369,43 +369,24 @@
         </div>
     </div>
 
-    <!-- Notifikasi Keamanan Discord Webhooks -->
-    <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-xs space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <div class="flex items-center space-x-2">
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Notifikasi Keamanan Discord (Webhooks)</h3>
-                    <?php if (!empty($discordWebhook)): ?>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
-                            Aktif Terhubung
-                        </span>
-                    <?php else: ?>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-gray-400">
-                            Belum Terhubung
-                        </span>
-                    <?php endif; ?>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Terima notifikasi instan langsung di server/channel Discord Anda ketika login baru, percobaan gagal, atau aktivitas sensitif terdeteksi.</p>
+    <!-- Notifikasi Keamanan Discord (Dikelola di Pengaturan Sistem Admin) -->
+    <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center space-x-2">
+                <h3 class="text-sm font-bold text-gray-900 dark:text-white">Notifikasi Keamanan Discord</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
+                    Dikelola Sistem
+                </span>
             </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                Webhook notifikasi keamanan (login, percobaan gagal, &amp; aktivitas sensitif) kini terpusat di <strong>Pengaturan Sistem</strong> pada Panel Administrator.
+            </p>
         </div>
-
-        <form id="form-discord-webhook" onsubmit="handleDiscordSave(event)" class="space-y-3 pt-2">
-            <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Discord Webhook URL</label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="url" id="discord-webhook-url" value="<?= $e($discordWebhook ?? '') ?>" placeholder="https://discord.com/api/webhooks/..." class="flex-1 px-3.5 py-2 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-gray-900 dark:text-white font-mono">
-                    <div class="flex items-center space-x-2">
-                        <button type="button" onclick="handleDiscordTest()" id="btn-test-discord" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-semibold transition">
-                            Kirim Uji Coba
-                        </button>
-                        <button type="submit" id="btn-save-discord" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
-                            Simpan Webhook
-                        </button>
-                    </div>
-                </div>
-                <p class="text-[11px] text-gray-400 mt-1.5">Cara buat: Buka Channel Discord &gt; Edit Channel &gt; Integrations &gt; Webhooks &gt; New Webhook &gt; Copy Webhook URL.</p>
-            </div>
-        </form>
+        <?php if (($user['role'] ?? 'user') === 'admin'): ?>
+            <a href="<?= $url('/admin/users#system-settings') ?>" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition whitespace-nowrap">
+                Buka Pengaturan Sistem
+            </a>
+        <?php endif; ?>
     </div>
 </div>
 

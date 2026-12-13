@@ -105,6 +105,48 @@
             </table>
         </div>
     </div>
+
+    <!-- Pengaturan Sistem: Notifikasi Keamanan Discord Global -->
+    <div id="system-settings" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center space-x-2">
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Pengaturan Sistem: Notifikasi Keamanan Discord</h3>
+                    <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/50 rounded">Global</span>
+                    <?php if (!empty($systemDiscordWebhook)): ?>
+                        <span id="sys-discord-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+                            Aktif Terhubung
+                        </span>
+                    <?php else: ?>
+                        <span id="sys-discord-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-gray-400">
+                            Belum Terhubung
+                        </span>
+                    <?php endif; ?>
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Seluruh aktivitas login, percobaan gagal, penguncian akun, dan perubahan keamanan dari semua pengguna akan dikirim ke saluran Discord sistem ini.
+                </p>
+            </div>
+        </div>
+
+        <form id="form-system-discord" onsubmit="handleSystemDiscordSave(event)" class="space-y-3 pt-1">
+            <div>
+                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Discord Webhook URL Sistem</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="url" id="system-discord-webhook-url" value="<?= $e($systemDiscordWebhook ?? '') ?>" placeholder="https://discord.com/api/webhooks/..." class="flex-1 px-3.5 py-2 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-gray-900 dark:text-white font-mono">
+                    <div class="flex items-center space-x-2">
+                        <button type="button" onclick="handleSystemDiscordTest()" id="btn-test-sys-discord" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-semibold transition">
+                            Kirim Uji Coba
+                        </button>
+                        <button type="submit" id="btn-save-sys-discord" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
+                            Simpan Webhook Sistem
+                        </button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-gray-400 mt-1.5">Cara buat: Buka Channel Discord &gt; Edit Channel &gt; Integrations &gt; Webhooks &gt; New Webhook &gt; Copy Webhook URL.</p>
+            </div>
+        </form>
+    </div>
 </div>
 
 <!-- Modal Tambah Pengguna Baru -->
@@ -212,6 +254,45 @@
     </div>
 </div>
 
+<!-- Modal Reset Master Password Pengguna -->
+<div id="modal-reset-password" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full border border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div class="p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+            <div>
+                <h3 class="text-sm font-bold text-gray-900 dark:text-white">Reset Master Password</h3>
+                <p id="reset-user-label" class="text-[11px] text-gray-500 dark:text-gray-400 font-mono"></p>
+            </div>
+            <button type="button" onclick="closeModal('modal-reset-password')" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <form onsubmit="submitResetPassword(event)" class="p-5 space-y-4">
+            <input type="hidden" id="reset-user-id">
+            <input type="hidden" id="reset-user-email">
+            <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 rounded-xl text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
+                <strong>Peringatan Zero-Knowledge:</strong> Mereset Master Password akan membuat kunci enkripsi brankas baru. Data lama yang dienkripsi dengan sandi lama tidak dapat didekripsi lagi.
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Master Password Baru *</label>
+                <div class="flex space-x-2">
+                    <input type="text" id="reset-user-password" required class="flex-1 px-3 py-2 text-xs font-mono bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-gray-900 dark:text-white">
+                    <button type="button" onclick="generateResetUserPassword()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-medium transition border border-gray-200 dark:border-gray-700">
+                        Acak
+                    </button>
+                </div>
+            </div>
+            <div id="reset-user-progress" class="hidden text-xs text-blue-600 dark:text-blue-400 flex items-center space-x-2">
+                <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                <span>Menderivasi kunci enkripsi baru...</span>
+            </div>
+            <div class="flex items-center justify-end space-x-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                <button type="button" onclick="closeModal('modal-reset-password')" class="px-4 py-2 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition">Batal</button>
+                <button type="submit" id="btn-submit-reset-pass" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">Reset Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
     let allUsersData = [];
 
@@ -307,6 +388,11 @@
                             <span class="text-[11px] text-gray-400 italic">Akun Anda</span>
                         ` : `
                             <div class="flex items-center justify-end space-x-1.5">
+                                <!-- Reset Password -->
+                                <button type="button" onclick="openResetPasswordModal(${u.id}, '${escapeHtml(u.username)}', '${escapeHtml(u.email)}')" class="p-1.5 text-gray-400 hover:text-amber-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition" title="Reset Master Password">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                                </button>
+
                                 <!-- Ubah Role -->
                                 <button type="button" onclick="toggleUserRole(${u.id}, '${isAdmin ? 'user' : 'admin'}')" class="p-1.5 text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition" title="Ubah Peran ke ${isAdmin ? 'Pengguna' : 'Admin'}">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
@@ -359,14 +445,170 @@
     }
 
     function generateNewUserPassword() {
-        if (typeof PasswordGenerator !== 'undefined' && PasswordGenerator.generate) {
-            const pass = PasswordGenerator.generate({ length: 14, uppercase: true, lowercase: true, numbers: true, symbols: true });
+        if (typeof PasswordGenerator !== 'undefined' && PasswordGenerator.generatePassword) {
+            const pass = PasswordGenerator.generatePassword({ length: 14, useUppercase: true, useLowercase: true, useNumbers: true, useSymbols: true });
             document.getElementById('new-user-password').value = pass;
         } else {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';
+            const arr = new Uint32Array(14);
+            window.crypto.getRandomValues(arr);
             let pass = '';
-            for (let i = 0; i < 14; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+            for (let i = 0; i < 14; i++) pass += chars[arr[i] % chars.length];
             document.getElementById('new-user-password').value = pass;
+        }
+    }
+
+    function generateResetUserPassword() {
+        if (typeof PasswordGenerator !== 'undefined' && PasswordGenerator.generatePassword) {
+            document.getElementById('reset-user-password').value = PasswordGenerator.generatePassword({ length: 14, useUppercase: true, useLowercase: true, useNumbers: true, useSymbols: true });
+        } else {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';
+            const arr = new Uint32Array(14);
+            window.crypto.getRandomValues(arr);
+            let pass = '';
+            for (let i = 0; i < 14; i++) pass += chars[arr[i] % chars.length];
+            document.getElementById('reset-user-password').value = pass;
+        }
+    }
+
+    function openResetPasswordModal(userId, username, email) {
+        document.getElementById('reset-user-id').value = userId;
+        document.getElementById('reset-user-email').value = email;
+        document.getElementById('reset-user-label').textContent = `@${username} (${email})`;
+        document.getElementById('reset-user-progress').classList.add('hidden');
+        document.getElementById('btn-submit-reset-pass').disabled = false;
+        generateResetUserPassword();
+        openModal('modal-reset-password');
+    }
+
+    async function submitResetPassword(e) {
+        e.preventDefault();
+        const userId = parseInt(document.getElementById('reset-user-id').value, 10);
+        const email = document.getElementById('reset-user-email').value;
+        const password = document.getElementById('reset-user-password').value;
+
+        if (!userId || !password) {
+            AppToast.show('Master Password baru wajib diisi.', 'error');
+            return;
+        }
+
+        const progressEl = document.getElementById('reset-user-progress');
+        const submitBtn = document.getElementById('btn-submit-reset-pass');
+
+        try {
+            progressEl.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            const salt = VaultCrypto.generateSalt(16);
+            const iterations = 600000;
+            const masterKey = await VaultCrypto.deriveMasterKey(password, salt, iterations);
+            const authKey = await VaultCrypto.deriveAuthKey(masterKey);
+            const vaultKey = await VaultCrypto.generateVaultKey();
+            const encryptedVault = await VaultCrypto.encryptVaultKey(vaultKey, masterKey);
+            const recoveryCode = VaultCrypto.generateRecoveryCode();
+
+            const res = await fetch(window.PV_CONFIG.routes.adminUserResetPassword, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': window.PV_CONFIG.csrfToken
+                },
+                body: JSON.stringify({
+                    id: userId,
+                    auth_key: authKey,
+                    kdf_salt: salt,
+                    kdf_iterations: iterations,
+                    encrypted_vault_key: encryptedVault.encryptedKey,
+                    vault_key_iv: encryptedVault.iv,
+                    recovery_code: recoveryCode,
+                    csrf_token: window.PV_CONFIG.csrfToken
+                })
+            });
+
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message || 'Gagal mereset password.');
+
+            closeModal('modal-reset-password');
+            document.getElementById('created-info-email').textContent = email;
+            document.getElementById('created-info-pass').textContent = password;
+            openModal('modal-user-created-info');
+            AppToast.show(data.message, 'success');
+        } catch (err) {
+            AppToast.show(err.message, 'error');
+        } finally {
+            progressEl.classList.add('hidden');
+            submitBtn.disabled = false;
+        }
+    }
+
+    async function handleSystemDiscordSave(e) {
+        e.preventDefault();
+        const url = document.getElementById('system-discord-webhook-url').value.trim();
+        const btn = document.getElementById('btn-save-sys-discord');
+
+        try {
+            btn.disabled = true;
+            const res = await fetch(window.PV_CONFIG.routes.adminSystemDiscord, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': window.PV_CONFIG.csrfToken
+                },
+                body: JSON.stringify({
+                    webhook_url: url,
+                    csrf_token: window.PV_CONFIG.csrfToken
+                })
+            });
+
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message || 'Gagal menyimpan webhook sistem.');
+
+            const badge = document.getElementById('sys-discord-badge');
+            if (badge) {
+                if (url) {
+                    badge.className = 'inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300';
+                    badge.textContent = 'Aktif Terhubung';
+                } else {
+                    badge.className = 'inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-gray-400';
+                    badge.textContent = 'Belum Terhubung';
+                }
+            }
+            AppToast.show(data.message, 'success');
+        } catch (err) {
+            AppToast.show(err.message, 'error');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async function handleSystemDiscordTest() {
+        const url = document.getElementById('system-discord-webhook-url').value.trim();
+        const btn = document.getElementById('btn-test-sys-discord');
+
+        try {
+            btn.disabled = true;
+            const res = await fetch(window.PV_CONFIG.routes.adminSystemDiscordTest, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': window.PV_CONFIG.csrfToken
+                },
+                body: JSON.stringify({
+                    webhook_url: url,
+                    csrf_token: window.PV_CONFIG.csrfToken
+                })
+            });
+
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message || 'Gagal menguji webhook sistem.');
+            AppToast.show(data.message, 'success');
+        } catch (err) {
+            AppToast.show(err.message, 'error');
+        } finally {
+            btn.disabled = false;
         }
     }
 

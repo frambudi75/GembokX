@@ -138,6 +138,41 @@ class User {
         ]);
     }
 
+    public static function resetPasswordWithNewKeys(
+        int $id,
+        string $authKey,
+        string $kdfSalt,
+        int $kdfIterations,
+        string $encryptedVaultKey,
+        string $vaultKeyIv,
+        string $recoveryCode
+    ): bool {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("
+            UPDATE users SET
+                auth_hash = :auth_hash,
+                kdf_salt = :kdf_salt,
+                kdf_iterations = :kdf_iterations,
+                kdf_algorithm = 'pbkdf2',
+                encrypted_vault_key = :encrypted_vault_key,
+                vault_key_iv = :vault_key_iv,
+                recovery_code_hash = :recovery_code_hash,
+                failed_login_attempts = 0,
+                locked_until = NULL
+            WHERE id = :id
+        ");
+
+        return $stmt->execute([
+            'auth_hash' => password_hash($authKey, PASSWORD_BCRYPT, ['cost' => 12]),
+            'kdf_salt' => $kdfSalt,
+            'kdf_iterations' => $kdfIterations,
+            'encrypted_vault_key' => $encryptedVaultKey,
+            'vault_key_iv' => $vaultKeyIv,
+            'recovery_code_hash' => password_hash($recoveryCode, PASSWORD_BCRYPT, ['cost' => 12]),
+            'id' => $id
+        ]);
+    }
+
     public static function enable2fa(int $id, string $secret): bool {
         $pdo = Database::getConnection();
         $encryptedSecret = \App\Config\Security::encrypt($secret);

@@ -227,6 +227,18 @@ switch ($route) {
         (new AdminUserController())->deleteUser();
         break;
 
+    case '/api/admin/users/reset-password':
+        (new AdminUserController())->resetPassword();
+        break;
+
+    case '/api/admin/settings/discord':
+        (new AdminUserController())->updateSystemDiscord();
+        break;
+
+    case '/api/admin/settings/discord/test':
+        (new AdminUserController())->testSystemDiscord();
+        break;
+
     // Secure Sharing & Burn-After-Reading Endpoints
     case '/api/secret/create':
         (new ShareController())->createSecret();

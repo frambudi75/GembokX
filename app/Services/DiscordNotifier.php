@@ -40,10 +40,14 @@ class DiscordNotifier {
             $user = User::findById($userId);
             if (!$user) return false;
 
-            $webhookUrl = trim($user['discord_webhook_url'] ?? '');
+            $webhookUrl = trim((string) \App\Models\SystemSetting::get('discord_webhook_url', ''));
             if (empty($webhookUrl)) {
                 // Cek fallback global webhook di environment jika disetel
-                $webhookUrl = App::env('DISCORD_SECURITY_WEBHOOK_URL', '');
+                $webhookUrl = trim((string) App::env('DISCORD_SECURITY_WEBHOOK_URL', ''));
+            }
+            if (empty($webhookUrl)) {
+                // Fallback kompatibilitas ke webhook per-user lama jika sistem belum disetel
+                $webhookUrl = trim((string) ($user['discord_webhook_url'] ?? ''));
             }
 
             if (!self::isValidWebhookUrl((string) $webhookUrl)) {

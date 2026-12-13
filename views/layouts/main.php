@@ -93,7 +93,10 @@
                 adminUserCreate: '<?= $url('/api/admin/users/create') ?>',
                 adminUserToggleStatus: '<?= $url('/api/admin/users/toggle-status') ?>',
                 adminUserChangeRole: '<?= $url('/api/admin/users/change-role') ?>',
-                adminUserDelete: '<?= $url('/api/admin/users/delete') ?>'
+                adminUserDelete: '<?= $url('/api/admin/users/delete') ?>',
+                adminUserResetPassword: '<?= $url('/api/admin/users/reset-password') ?>',
+                adminSystemDiscord: '<?= $url('/api/admin/settings/discord') ?>',
+                adminSystemDiscordTest: '<?= $url('/api/admin/settings/discord/test') ?>'
             },
             vaultKeyMeta: <?= json_encode($vaultKey ?? []) ?>
         };
