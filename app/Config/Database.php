@@ -182,6 +182,18 @@ class Database {
                 `updated_at`    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
+            // Migrasi otomatis webhook Discord lama dari tabel users ke system_settings jika belum ada
+            try {
+                $hasSysWebhook = $pdo->query("SELECT 1 FROM `system_settings` WHERE `setting_key` = 'discord_webhook_url' LIMIT 1")->fetchColumn();
+                if (!$hasSysWebhook) {
+                    $legacyWebhook = $pdo->query("SELECT `discord_webhook_url` FROM `users` WHERE `discord_webhook_url` IS NOT NULL AND `discord_webhook_url` != '' ORDER BY `role` = 'admin' DESC, `id` ASC LIMIT 1")->fetchColumn();
+                    if ($legacyWebhook) {
+                        $stmt = $pdo->prepare("INSERT IGNORE INTO `system_settings` (`setting_key`, `setting_value`) VALUES ('discord_webhook_url', ?)");
+                        $stmt->execute([$legacyWebhook]);
+                    }
+                }
+            } catch (\Throwable $e) {}
+
             // Pastikan indeks performa terpasang
             $performanceIndexes = [
                 ['users', 'idx_user_email', '(`email`)'],
